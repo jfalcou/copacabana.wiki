@@ -19,8 +19,26 @@ For the workflows you keep yourself — the platform matrices — two actions wr
 ```
 
 `targets` reads differently in each: a build target list for `config`, a `ctest -R` rule for `test`.
-Neither action assumes a container, so both work on a bare runner.
 
-These are not used by the reusable workflows above, which inline their steps: a `uses: ./...`
-reference resolves inside the checked-out tree, which belongs to the calling project rather than
-to Copacabana.
+Neither action assumes a container: the job around them declares one, or none. The matrices in the
+scaffolded template put the image in the matrix row, so a line can ask for a different one:
+
+```yaml
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/jfalcou/compilers:${{ matrix.compiler.image }}
+    strategy:
+      matrix:
+        compiler:
+          - { name: "gcc"      , preset: "gcc"         , image: "v10" }
+          - { name: "aarch64"  , preset: "gcc-aarch64" , image: "v10" }
+```
+
+That image is [jfalcou/compilers](https://github.com/jfalcou/compilers) — GCC 14 and Clang 19/20, the
+cross toolchains for aarch64, armhf, powerpc64le and riscv64 with QEMU to run what they build, and
+Emscripten for WebAssembly. A preset naming a cross toolchain needs it or something carrying the same;
+`gcc` and `clang` alone run on a bare `ubuntu-latest`.
+
+The [reusable workflows](Reusable-Workflows) do not use these, and inline their steps instead: a
+`uses: ./...` reference resolves inside the checked-out tree, which belongs to the calling project
+rather than to Copacabana.
