@@ -69,29 +69,22 @@ components default to `0.1.0`.
 ### `copa_setup_install`
 
 ```cmake
-copa_setup_install( LIBRARY mylib
-                    FEATURES cxx_std_20
-                    DOC     ${PROJECT_SOURCE_DIR}/LICENSE.md
-                    INCLUDE ${PROJECT_SOURCE_DIR}/include/mylib
+copa_setup_install( LIBRARY   mylib                                # required: target and package name
+                    NAMESPACE mylib                                # the alias prefix, defaults to LIBRARY
+                    FEATURES  cxx_std_20                           # carried by the interface target
+                    INCLUDE   ${PROJECT_SOURCE_DIR}/include/mylib  # header directories to install
+                    DOC       ${PROJECT_SOURCE_DIR}/LICENSE.md     # installed next to the headers
+                    LIB       ${PROJECT_SOURCE_DIR}/cmake/extra.cmake  # dropped in the library directory
+                    COMPATIBILITY SameMajorVersion                 # so 4.0.1 answers a request for 4.0
+                    ARCH_INDEPENDENT YES                           # share/<name> rather than lib/cmake/<name>
+                    DESTINATION share/mylib                        # overrides that choice outright
+                    CONFIG    ${PROJECT_SOURCE_DIR}/cmake/my.cmake.in   # another config template
                   )
 ```
 
 Creates the interface target `<LIBRARY>_lib`, its `NAMESPACE::LIBRARY` alias — `mylib::mylib`
 here, which is the name everyone links against — the install rules, and the CMake package config
 that makes `find_package(mylib CONFIG REQUIRED)` work downstream.
-
-| argument | | |
-|---|---|---|
-| `LIBRARY` | required | target and package name |
-| `NAMESPACE` | | defaults to `LIBRARY` |
-| `COMPATIBILITY` | | defaults to `SameMajorVersion`, so 4.0.1 answers a request for 4.0 |
-| `ARCH_INDEPENDENT` | | defaults to `YES` |
-| `DESTINATION` | | where the package config lands |
-| `CONFIG` | | another template than the default one |
-| `INCLUDE` | | header directories to install |
-| `DOC` | | files installed next to the headers, typically the licence |
-| `FEATURES` | | compile features carried by the interface target |
-| `LIB` | | extra files dropped in the library directory |
 
 One thing it needs from you, and it does not complain until install time: your headers must sit under
 `<source>/include`, which is what the build interface points at.
@@ -109,27 +102,29 @@ overrides that choice outright.
 ### `copa_setup_doxygen`
 
 ```cmake
-copa_setup_doxygen(${QUIET_OPTION} DESTINATION "${PROJECT_BINARY_DIR}/doc")
+copa_setup_doxygen( ${QUIET_OPTION}
+                    DESTINATION "${PROJECT_BINARY_DIR}/doc"  # where the pages are written
+                    SOURCE      "${PROJECT_SOURCE_DIR}/doc"  # where the Doxyfile lives
+                    TARGET      mylib-doxygen                # the name the shared workflow expects
+                    TAGFILES    other=https://example.org/other
+                    GODBOLT_LIBRARIES mylib other            # loaded in this order
+                    GODBOLT_COMPILER  clang1600
+                    GODBOLT_OPTIONS   "-O3 -std=c++20 -DNDEBUG"
+                    COLOR_HUE 189 COLOR_SATURATION 48 COLOR_LIGHTNESS 48 COLOR_GAMMA 80
+                  )
 ```
 
-Adds the Doxygen target, wired to doxygen-awesome-css and to the styling assets Copacabana
-carries. `TARGET` defaults to `<project>-doxygen`, which is the name the shared documentation
-workflow expects — leave it alone unless you have a reason. `SOURCE` says what to document.
+Adds the Doxygen target, wired to doxygen-awesome-css and to the styling assets Copacabana carries.
+Every argument above has a default, and `TARGET` is the one to leave alone: the shared documentation
+workflow looks for `<project>-doxygen`.
 
-`GODBOLT_LIBRARIES`, `GODBOLT_COMPILER` and
-`GODBOLT_OPTIONS` say what an `@godbolt` example is sent to Compiler Explorer with. `COLOR_HUE`,
-`COLOR_SATURATION`, `COLOR_LIGHTNESS` and `COLOR_GAMMA` are what the whole palette is derived from —
-numbers rather than a stylesheet, so the light and dark shades cannot drift apart.
+The colour is four numbers rather than a stylesheet, so the shades doxygen tints its own widgets with
+and the ones doxygen-awesome reads cannot drift apart.
 
-`TAGFILES` takes `<name>=<url>` entries and downloads `<url>/<name>.tag` before the target runs,
-which is what makes references into another library resolve — Doxygen fetches nothing itself. It
-also hands Doxygen every symbol that library documents, and those land in the search box, so the
-generated index is trimmed afterwards. A URL that does not answer warns and leaves the links dead
-rather than failing the configure.
-
-```cmake
-copa_setup_doxygen(DESTINATION "${PROJECT_BINARY_DIR}/doc" TAGFILES other=https://example.org/other)
-```
+`TAGFILES` downloads `<url>/<name>.tag` before the target runs, which is what makes references into
+another library resolve — Doxygen fetches nothing itself. It also hands Doxygen every symbol that
+library documents, and those land in the search box, so the generated index is trimmed afterwards. A
+URL that does not answer warns and leaves the links dead rather than failing the configure.
 
 A `head.html` beside the Doxyfile is copied verbatim into the generated `<head>`, and nothing is
 emitted without it. It is where the Open Graph and Twitter tags go: what a link to the pages

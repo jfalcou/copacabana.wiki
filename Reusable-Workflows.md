@@ -6,31 +6,30 @@ jobs:
   documentation:
     uses: jfalcou/copacabana/.github/workflows/documentation.yml@<sha> # v6
     with:
-      project: mylib
+      project: mylib                          # lowercased, always
+      image: ghcr.io/acme/toolchain:2026.03   # defaults to ghcr.io/jfalcou/compilers:v10
+      coverage: true                          # ship the coverage report alongside the pages
+      min-parsed-files: 40                    # a run parsing fewer than this proves nothing
+
+  precommit:
+    name: Meta Checks
+    uses: jfalcou/copacabana/.github/workflows/precommit.yml@<sha> # v6
 ```
 
-Every one of them takes `image`, the **full container reference** to run in, defaulting to
-`ghcr.io/jfalcou/compilers:v10`. Point it at your own image and nothing here cares:
+`project` is lowercased because CMake options are derived from it in upper case, targets and paths
+in lower. `image` is a full container reference, and has to carry what the job needs: a compiler and
+CMake for all of them, Doxygen for the documentation one, `gcovr` for coverage.
 
-```yaml
-    with:
-      project: mylib
-      image: ghcr.io/acme/toolchain:2026.03
-```
+All but `precommit.yml`, which runs on a bare runner, take `image`. Beyond that:
 
-That image has to carry what the job needs — a compiler and CMake for all of them, Doxygen for
-the documentation one, `gcovr` for coverage.
-
-`project` is always the **lowercased** project name: CMake options are derived from it in upper
-case, targets and paths in lower case.
-
-| workflow | inputs | what it does |
+| workflow | its own inputs | what it does |
 |---|---|---|
-| `documentation.yml` | `project`, `coverage` | builds `<project>-doxygen` and deploys to gh-pages |
+| `documentation.yml` | `project`, `coverage`, `min-parsed-files` | builds `<project>-doxygen`, reports what Doxygen said, deploys to gh-pages |
 | `integration.yml` | `project`, `cxx-compiler`, `cxx-flags` | checks the installed, FetchContent and CPM paths |
 | `package-standalone.yml` | `project` | regenerates the single header and pushes the `standalone` branch |
 | `sanitizers.yml` | `build-targets`, `test-targets` | ASan and UBSan, on gcc and clang |
 | `coverage.yml` | `project`, `build-targets` | runs the coverage target and writes a job summary |
+| `precommit.yml` | `python-version`, `pre-commit-version` | runs your hooks over every file |
 
 What each expects of your repository:
 
