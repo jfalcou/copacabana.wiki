@@ -46,49 +46,21 @@ is unrepresentable.
 
 ## What adopting it turned up
 
-Migration is a reading pass over things nobody had read in a while.
+Migration is a reading pass over things nobody had read in a while. None of these were regressions: all
+had been in production for months, under a warning count that was switched off, or that read only the
+warnings naming a file and ignored everything Doxygen says about the configuration itself.
 
-**POLYFLOAT** had the most, its Doxyfile being KYOSU's copied and never adapted: `PREDEFINED` named
-`KYOSU_DOXYGEN_INVOKED` where the code writes `POLYFLOAT_DOXYGEN_INVOKED`, so four blocks documented
-nothing, and the Godbolt button sent every example to KYOSU's libraries. Sixteen `@addtogroup` commands
-had become `@agmtogroup`, `@subtogroup` and their like, each header made from a copy of `add.hpp` with
-the function name replaced everywhere — inside the Doxygen command as well. Seven `@var` blocks named a
-different function than the one they documented: `hi`, `md` and `lo` all declared as `real`, four
-predicates all declaring themselves `is_eqz`. And 91 `@godbolt` directives named an example file nobody
-ever wrote. 162 warnings in all, none of them reported before.
-
-**KUMI** had `inner_product` and `reverse` both opening with `@var apply`. Neither appeared in its
-published tagfile, so neither was documented on the site, while `apply` carried three descriptions of
-which two were about something else.
-
-**SPY** credited its contributors with a bare `@name`, which Doxygen reads as a command, and wrote
-"implementation defined" as markdown bold inside a C++ declaration — which `clang-format` had long since
-read as operators and reformatted into stray asterisks.
-
-**RABERU** declared a Doxygen group inside itself, and carried two aliases pointing at a `kwk::view`
-belonging to another library entirely.
-
-Three of them passed `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing, so every
-example had been running with assertions on since the option was written.
-
-None of these were regressions. They had been in production for months, and the warning count that would
-have reported them was switched off — or, in one case, was reading only the warnings that name a file,
-and silently ignoring everything Doxygen says about the configuration itself.
-
-## What it cost
-
-Three lessons, each learned by breaking something:
-
-- **Read the generated page, not the configuration that made it.** Three defects in Copacabana produced
-  no warning at all: a header value that reached every published site as the literal
-  `$(DOXYGEN_PROJECT_URL)`, a stylesheet copied onto itself on every run, a copy button drawn over
-  another.
-- **Change both pins together.** Dependabot moves the `uses:` SHA; nothing moves the `GIT_TAG`, no
-  ecosystem knowing about CPM. Three projects sat two major versions behind on the CMake side while
-  their workflows kept up.
-- **A file that looks dead may only be dead under the version you read it with.** CPM keeps the first
-  declaration it sees, so a migrated project runs under whatever Copacabana its consumer pins, not its
-  own. Removing a generated-since-v5 config file broke five consumers still on v4.
+| | |
+|---|---|
+| 16 | `@addtogroup` commands turned into `@agmtogroup`, `@subtogroup` and their like, each header made from a copy of another with the function name replaced everywhere |
+| 9 | `@var` blocks naming a different function than the one they document — the functions were absent from the published documentation entirely |
+| 91 | `@godbolt` directives naming an example file nobody ever wrote |
+| 4 | doc blocks behind a `PREDEFINED` guard belonging to another project, in a Doxyfile copied and never adapted |
+| 4 | unclosed backticks and `@code` blocks swallowing the rest of their own comment |
+| 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing |
+| 2 | aliases pointing into a library the project does not depend on |
+| 1 | Doxygen group declared inside itself |
+| 1 | Godbolt button sending every example to another library's dependencies |
 
 ## What is left
 
