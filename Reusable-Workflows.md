@@ -19,12 +19,19 @@ jobs:
 `project` is lowercased because CMake options are derived from it in upper case, targets and paths
 in lower.
 
-`image` is a full container reference. It defaults to `ghcr.io/jfalcou/compilers:v10`, built by
-[jfalcou/compilers](https://github.com/jfalcou/compilers) — GCC 14 and Clang 19/20, the cross
-toolchains for aarch64, armhf, powerpc64le and riscv64 with QEMU to run what they build, Emscripten
-for WebAssembly, and the CMake, Ninja, Doxygen and `gcovr` the jobs call. Point
-the input at your own and nothing here cares, as long as it carries what the job needs: a compiler and
-CMake for all of them, Doxygen for the documentation one, `gcovr` for coverage.
+`image` is a full container reference, defaulting to `ghcr.io/jfalcou/compilers:v10` from
+[jfalcou/compilers](https://github.com/jfalcou/compilers), which carries:
+
+- GCC 14, Clang 19 and 20
+- cross toolchains for aarch64, armhf, powerpc64le and riscv64, with QEMU to run what they build
+- Emscripten, for WebAssembly
+- CMake, Ninja, Doxygen and `gcovr`
+
+Point the input at your own and nothing here cares, as long as it carries what the job needs:
+
+- a compiler and CMake, for all of them
+- Doxygen, for `documentation.yml`
+- `gcovr`, for `coverage.yml`
 
 All but `precommit.yml`, which runs on a bare runner, take `image`. Beyond that:
 
@@ -39,15 +46,15 @@ All but `precommit.yml`, which runs on a bare runner, take `image`. Beyond that:
 
 What each expects of your repository:
 
-- **`documentation.yml`** — the `<PROJECT>_BUILD_DOCUMENTATION` option and the `<project>-doxygen`
+- **`documentation.yml`**: the `<PROJECT>_BUILD_DOCUMENTATION` option and the `<project>-doxygen`
   target, both of which `copa_setup_doxygen` gives you. With `coverage: true` it ships the
   coverage report alongside. Both have to reach gh-pages in a single deployment, or one wipes the
   other out, which is why coverage rides along here rather than deploying on its own.
-- **`integration.yml`** — `test/integration/{install,fetch,cpm}-test/`, each a small project
+- **`integration.yml`**: `test/integration/{install,fetch,cpm}-test/`, each a small project
   consuming yours that way.
-- **`package-standalone.yml`** — a `<project>-standalone` target and a `standalone` branch.
-- **`sanitizers.yml`** — the presets `gcc-sanitize` and `clang-sanitize`.
-- **`coverage.yml`** — the preset `gcc-coverage` and the targets `copa_setup_coverage` generates.
+- **`package-standalone.yml`**: a `<project>-standalone` target and a `standalone` branch.
+- **`sanitizers.yml`**: the presets `gcc-sanitize` and `clang-sanitize`.
+- **`coverage.yml`**: the preset `gcc-coverage` and the targets `copa_setup_coverage` generates.
 
 **Pin by full commit SHA with the tag in a trailing comment**, not by tag. SonarCloud's
 `githubactions:S7637` fails the quality gate on a `uses:` pinned to a tag from outside a trusted

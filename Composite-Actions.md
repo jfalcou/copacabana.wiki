@@ -1,4 +1,4 @@
-For the workflows you keep yourself — the platform matrices — two actions wrap the preset dance:
+For the workflows you keep yourself (the platform matrices) two actions wrap the preset dance:
 
 ```yaml
 - uses: jfalcou/copacabana/.github/actions/config@<sha> # v6
@@ -34,10 +34,14 @@ scaffolded template put the image in the matrix row, so a line can ask for a dif
           - { name: "aarch64"  , preset: "gcc-aarch64" , image: "v10" }
 ```
 
-That image is [jfalcou/compilers](https://github.com/jfalcou/compilers) — GCC 14 and Clang 19/20, the
-cross toolchains for aarch64, armhf, powerpc64le and riscv64 with QEMU to run what they build, and
-Emscripten for WebAssembly. A preset naming a cross toolchain needs it or something carrying the same;
-`gcc` and `clang` alone run on a bare `ubuntu-latest`.
+That image is [jfalcou/compilers](https://github.com/jfalcou/compilers), which carries:
+
+- GCC 14, Clang 19 and 20
+- cross toolchains for aarch64, armhf, powerpc64le and riscv64, with QEMU to run what they build
+- Emscripten, for WebAssembly
+
+A preset naming a cross toolchain needs it, or something carrying the same. `gcc` and `clang` alone run
+on a bare `ubuntu-latest`.
 
 The [reusable workflows](Reusable-Workflows) do not use these, and inline their steps instead: a
 `uses: ./...` reference resolves inside the checked-out tree, which belongs to the calling project

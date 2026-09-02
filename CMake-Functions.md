@@ -5,30 +5,30 @@ a misspelled `DESTINATON` fails where it was written rather than taking a defaul
 
 **[Shipping it](#shipping-it).**
 
-- [`copa_project_version`](#copa_project_version) — version numbers and the version file
-- [`copa_setup_install`](#copa_setup_install) — interface target, install rules, package config
-- [`copa_setup_standalone`](#copa_setup_standalone) — flatten the library into one header
-- [`copa_setup_cpack`](#copa_setup_cpack) — `.deb`, `.rpm` and `.zip` packages
+- [`copa_project_version`](#copa_project_version): version numbers and the version file
+- [`copa_setup_install`](#copa_setup_install): interface target, install rules, package config
+- [`copa_setup_standalone`](#copa_setup_standalone): flatten the library into one header
+- [`copa_setup_cpack`](#copa_setup_cpack): `.deb`, `.rpm` and `.zip` packages
 
 **[Testing it](#testing-it).**
 
-- [`copa_setup_test_targets`](#copa_setup_test_targets) — declare the aggregate everything gathers under
-- [`copa_glob_unit`](#copa_glob_unit) — one executable per source file, from a glob
-- [`copa_make_unit`](#copa_make_unit-and-copa_make_single_unit) — the same, from an explicit list
-- [`copa_make_single_unit`](#copa_make_unit-and-copa_make_single_unit) — several sources into one executable
-- [`copa_glob_failure_unit`](#copa_glob_failure_unit-copa_make_failure_unit) — one test per source that has to be rejected, from a glob
-- [`copa_make_failure_unit`](#copa_glob_failure_unit-copa_make_failure_unit) — the same, for a named source
+- [`copa_setup_test_targets`](#copa_setup_test_targets): declare the aggregate everything gathers under
+- [`copa_glob_unit`](#copa_glob_unit): one executable per source file, from a glob
+- [`copa_make_unit`](#copa_make_unit-and-copa_make_single_unit): the same, from an explicit list
+- [`copa_make_single_unit`](#copa_make_unit-and-copa_make_single_unit): several sources into one executable
+- [`copa_glob_failure_unit`](#copa_glob_failure_unit-copa_make_failure_unit): one test per source that has to be rejected, from a glob
+- [`copa_make_failure_unit`](#copa_glob_failure_unit-copa_make_failure_unit): the same, for a named source
 
 **[Checking it](#checking-it).**
 
-- [`copa_setup_sanitizers`](#copa_setup_sanitizers) — ASan, UBSan, TSan, MSan
-- [`copa_setup_coverage`](#copa_setup_coverage) — instrumentation, HTML report and JSON summary
+- [`copa_setup_sanitizers`](#copa_setup_sanitizers): ASan, UBSan, TSan, MSan
+- [`copa_setup_coverage`](#copa_setup_coverage): instrumentation, HTML report and JSON summary
 
 **[Living with it](#living-with-it).**
 
-- [`copa_setup_doxygen`](#copa_setup_doxygen) — documentation target, styled
-- [`copa_setup_pch`](#copa_setup_pch) — precompiled header
-- [`copa_setup_precommit_hooks`](#copa_setup_precommit_hooks) — install the git hooks
+- [`copa_setup_doxygen`](#copa_setup_doxygen): documentation target, styled
+- [`copa_setup_pch`](#copa_setup_pch): precompiled header
+- [`copa_setup_precommit_hooks`](#copa_setup_precommit_hooks): install the git hooks
 
 None of them is mandatory and none depends on the others being used, except for three orderings. Take `copa_glob_unit` alone if that is all you want.
 
@@ -56,7 +56,7 @@ copa_project_version(MAJOR 1 MINOR 2 PATCH 0 REPOSITORY https://github.com/you/m
 ```
 
 `REPOSITORY` says where the project lives. It is what the GitHub corner in the generated documentation
-links to, and without it no corner is drawn — copacabana knows the project's name, not who owns it.
+links to, and without it no corner is drawn, copacabana knows the project's name, not who owns it.
 
 Sets `PROJECT_VERSION` and friends, and defines the version file the install rules ship. Missing
 components default to `0.1.0`.
@@ -77,9 +77,9 @@ copa_setup_install( LIBRARY   mylib                                # required: t
                   )
 ```
 
-Creates the interface target `<LIBRARY>_lib`, its `NAMESPACE::LIBRARY` alias — `mylib::mylib`
-here, which is the name everyone links against — the install rules, and the CMake package config
-that makes `find_package(mylib CONFIG REQUIRED)` work downstream.
+Creates the interface target `<LIBRARY>_lib`, its `NAMESPACE::LIBRARY` alias (`mylib::mylib` here,
+which is the name everyone links against), the install rules, and the CMake package config that makes
+`find_package(mylib CONFIG REQUIRED)` work downstream.
 
 One thing it needs from you, and it does not complain until install time: your headers must sit under
 `<source>/include`, which is what the build interface points at.
@@ -140,7 +140,7 @@ copa_glob_unit( QUIET
 ```
 
 Globs the sources matching `PATTERN` and turns each into its own executable, named after its
-path with dots instead of slashes — `unit/tuple/apply.cpp` becomes `unit.tuple.apply.exe`. The
+path with dots instead of slashes, `unit/tuple/apply.cpp` becomes `unit.tuple.apply.exe`. The
 intermediate targets `unit.tuple.exe` and `unit.exe` are created too, so you can build a whole
 subtree by name. Each executable is registered with CTest and hung off the project's test
 aggregate.
@@ -296,7 +296,7 @@ The colour is four numbers rather than a stylesheet, so the shades doxygen tints
 and the ones doxygen-awesome reads cannot drift apart.
 
 `TAGFILES` downloads `<url>/<name>.tag` before the target runs, which is what makes references into
-another library resolve — Doxygen fetches nothing itself. It also hands Doxygen every symbol that
+another library resolve, Doxygen fetches nothing itself. It also hands Doxygen every symbol that
 library documents, and those land in the search box, so the generated index is trimmed afterwards. A
 URL that does not answer warns and leaves the links dead rather than failing the configure.
 

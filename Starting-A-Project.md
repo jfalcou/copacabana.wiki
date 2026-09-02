@@ -17,7 +17,7 @@ tools/new-project.py path/to/mylib --config mylib.json
 
 `--remote` has no default: where a repository will live is not something the script can work out, and
 a guess would put someone else's account in the generated project's documentation, CI and README. It
-also decides which continuous integration is written — GitHub Actions on GitHub, a `.gitlab-ci.yml` on
+also decides which continuous integration is written, GitHub Actions on GitHub, a `.gitlab-ci.yml` on
 GitLab, none elsewhere.
 
 `--presets` takes groups or individual names, comma-separated, rather than shipping the whole matrix to

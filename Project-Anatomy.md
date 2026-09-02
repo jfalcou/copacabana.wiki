@@ -2,7 +2,7 @@ The other pages say what each function takes. This one says what comes out, meas
 this repository builds in its own CI.
 
 That example wears two hats: it is a project to copy from, and it is how Copacabana tests itself. The
-`copa_expect` calls in it belong to the second — they assert what Copacabana left behind, and come from
+`copa_expect` calls in it belong to the second, they assert what Copacabana left behind, and come from
 `test/assertions.cmake` rather than from anything a consumer includes. Leave them out.
 
 ## The test targets
@@ -25,15 +25,15 @@ example-test                     everything below, and what ctest runs
 └── failure.member_on_an_int.exe  sources written not to compile
 ```
 
-Working on one function means building its own executable — `ninja unit.values.clamp.exe` — rather than
+Working on one function means building its own executable (`ninja unit.values.clamp.exe`) rather than
 the suite. `<project>-test` is the aggregate `copa_setup_test_targets` names, and it is what the shared
 CI builds; the name is in `PROJECT_TEST_TARGET` if you need to read it.
 
 Nothing here is part of `all`: `cmake --build .` with no target builds no test at all. That is deliberate,
 and it is why a fresh checkout configures in seconds.
 
-A second `copa_glob_unit` with its own `TARGET` gives that group a parent of its own — `example-samples`
-above — while still hanging under the aggregate. `copa_glob_failure_unit` adds sources that must *not*
+A second `copa_glob_unit` with its own `TARGET` gives that group a parent of its own, `example-samples`
+above, while still hanging under the aggregate. `copa_glob_failure_unit` adds sources that must *not*
 compile, and whose expected diagnostic is written in the source itself.
 
 ## The install tree
@@ -60,7 +60,7 @@ package is rather than of being found.
 
 The config is generated rather than read from your tree. That is what gives it `@PACKAGE_INIT@`, the
 `set_and_check` helpers, paths that survive a relocated prefix, and somewhere for `find_dependency` to
-go — a hand-written two-liner has none of them.
+go, a hand-written two-liner has none of them.
 
 Downstream, that makes this work with nothing else installed:
 
@@ -71,7 +71,7 @@ target_link_libraries(use PRIVATE example::example)
 
 ## The documentation
 
-`copa_setup_doxygen` adds a `<project>-doxygen` target — the name the shared workflow expects — and
+`copa_setup_doxygen` adds a `<project>-doxygen` target (the name the shared workflow expects) and
 writes into its output directory a `color.css` derived from the colour triplet, a `godbolt-config.js`
 holding the Compiler Explorer settings, and the header, generated from a template so the values a
 project gives it reach the page.
