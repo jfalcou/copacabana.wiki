@@ -17,7 +17,13 @@ jobs:
 ```
 
 `project` is lowercased because CMake options are derived from it in upper case, targets and paths
-in lower. `image` is a full container reference, and has to carry what the job needs: a compiler and
+in lower.
+
+`image` is a full container reference. It defaults to `ghcr.io/jfalcou/compilers:v10`, built by
+[jfalcou/compilers](https://github.com/jfalcou/compilers) — GCC 14 and Clang 19/20, the cross
+toolchains for aarch64, armhf, powerpc64le and riscv64 with QEMU to run what they build, Emscripten
+for WebAssembly, and the CMake, Ninja, Doxygen and `gcovr` the jobs call. Point
+the input at your own and nothing here cares, as long as it carries what the job needs: a compiler and
 CMake for all of them, Doxygen for the documentation one, `gcovr` for coverage.
 
 All but `precommit.yml`, which runs on a bare runner, take `image`. Beyond that:
