@@ -1,5 +1,3 @@
-# What you get
-
 The other pages say what each function takes. This one says what comes out, measured on the example
 this repository builds in its own CI.
 

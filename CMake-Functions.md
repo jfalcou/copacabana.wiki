@@ -1,5 +1,3 @@
-# The CMake functions
-
 Fifteen functions, covering four things a library ends up needing whatever it does.
 
 Every `copa_*` function refuses an argument it does not know, naming the function and what it was given:

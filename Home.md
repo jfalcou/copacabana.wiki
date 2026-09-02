@@ -1,5 +1,3 @@
-# Copacabana
-
 The CMake and CI infrastructure a C++ library needs, written once.
 
 ## Reference

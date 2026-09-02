@@ -1,5 +1,3 @@
-# The reusable workflows
-
 Called from your own `.github/workflows/`, they carry the steps; you keep the triggers and the
 matrices.
 

@@ -1,5 +1,3 @@
-# Return Of Experiments
-
 Six libraries moved onto this repository between v4 and v6:
 [TTS](https://github.com/jfalcou/tts), [SPY](https://github.com/jfalcou/spy),
 [KUMI](https://github.com/jfalcou/kumi), [KYOSU](https://github.com/jfalcou/kyosu),

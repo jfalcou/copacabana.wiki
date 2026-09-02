@@ -1,5 +1,3 @@
-# The composite actions
-
 For the workflows you keep yourself — the platform matrices — two actions wrap the preset dance:
 
 ```yaml

@@ -1,5 +1,3 @@
-# Starting a project
-
 `tools/new-project.py` writes a repository copacabana can build, test, document and package:
 
 ```bash

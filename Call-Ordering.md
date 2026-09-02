@@ -1,5 +1,3 @@
-# Ordering, in one place
-
 Three calls depend on when they run, and the failure when they are wrong does not say so:
 
 1. `copa_setup_test_targets()` **before** any `copa_glob_unit` / `copa_make_unit`.
