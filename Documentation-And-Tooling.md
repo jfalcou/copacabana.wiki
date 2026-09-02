@@ -81,6 +81,14 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
   The image has to be listed in `HTML_EXTRA_FILES` to be published beside the pages, and both it and the
   URLs have to be absolute: the sites that read these tags fetch them from elsewhere.
 
+- `tools/make-card.py` draws that image, from the logo and the same colour triplet:
+
+  ```bash
+  tools/make-card.py doc/logo.svg MYLIB --hue 189 --saturation 48 --lightness 48 --output doc/card.svg
+  ```
+
+  The PNG it produces is committed beside the `Doxyfile`, and nothing regenerates it at build time.
+
 ## `copa_setup_pch`
 
 Builds a precompiled header the test units reuse.
