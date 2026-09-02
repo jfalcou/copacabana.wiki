@@ -77,24 +77,18 @@ and silently ignoring everything Doxygen says about the configuration itself.
 
 ## What it cost
 
-Two things, worth knowing before starting.
+Three lessons, each learned by breaking something:
 
-**A shared fragment is only as good as the check that reads its output.** Three defects in Copacabana
-itself survived because they produced no warning: a header whose one substituted value reached the page
-as the literal `$(DOXYGEN_PROJECT_URL)` on every published site for two months, a stylesheet copied onto
-itself on every run, and a copy button drawn on top of another. Reading the generated page, rather than
-the configuration that made it, is what found all three.
-
-**Two pins per consumer, and only one is maintained.** The CI pin — the `uses:` SHA — is rewritten by
-Dependabot, `github-actions` being an ecosystem it knows. The CMake pin — `GIT_TAG` in `CPMAddPackage`
-— is moved by nothing, no ecosystem knowing about CPM. TTS, KUMI and SPY sat two major versions behind
-on the CMake side while their workflows kept up, and nobody saw it. They are changed together or they
-drift.
-
-One more, learned the hard way: **a file that looks dead may only be dead under the version you read
-it with.** Removing a hand-written `<name>-config.cmake` from TTS was correct against v5, which generates
-one — and broke the install of five consumers still pinning v4, which copies it. CPM keeps the first
-declaration it sees, so a migrated project runs under whatever Copacabana its consumer pins, not its own.
+- **Read the generated page, not the configuration that made it.** Three defects in Copacabana produced
+  no warning at all: a header value that reached every published site as the literal
+  `$(DOXYGEN_PROJECT_URL)`, a stylesheet copied onto itself on every run, a copy button drawn over
+  another.
+- **Change both pins together.** Dependabot moves the `uses:` SHA; nothing moves the `GIT_TAG`, no
+  ecosystem knowing about CPM. Three projects sat two major versions behind on the CMake side while
+  their workflows kept up.
+- **A file that looks dead may only be dead under the version you read it with.** CPM keeps the first
+  declaration it sees, so a migrated project runs under whatever Copacabana its consumer pins, not its
+  own. Removing a generated-since-v5 config file broke five consumers still on v4.
 
 ## What is left
 
