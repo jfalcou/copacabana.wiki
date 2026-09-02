@@ -20,9 +20,21 @@ a guess would put someone else's account in the generated project's documentatio
 also decides which continuous integration is written — GitHub Actions on GitHub, a `.gitlab-ci.yml` on
 GitLab, none elsewhere.
 
-`--presets` picks among the groups `native`, `cross`, `cuda` and `intel`, rather than shipping the whole
-matrix to a project that needs one row of it. `--no-standalone` leaves out the single-header target for
-a library that cannot be flattened into one.
+`--presets` takes groups or individual names, comma-separated, rather than shipping the whole matrix to
+a project that needs one row of it:
+
+| group | presets |
+|---|---|
+| `native` | `gcc`, `clang`, `clang-macos`, `msvc`, `clangcl`, and the `-sanitize` and `-coverage` variants of the first two |
+| `cross` | `gcc-aarch64`, `gcc-aarch64-sve`, `gcc-aarch64-sve2`, `gcc-ppc64`, `wasm`, `rvv128` |
+| `cuda` | `nvcc`, `clang-cuda` |
+| `intel` | `icpx`, `icpx-sycl` |
+
+A name that is not a group is taken as a preset of its own, so `--presets native,nvcc` writes the native
+row plus `nvcc`. The script warns about an unknown group when you do that, and writes the preset anyway.
+What lands in `CMakePresets.json` is what you asked for and nothing else.
+
+`--no-standalone` leaves out the single-header target for a library that cannot be flattened into one.
 
 The name reaches a namespace, a CMake target and an option prefix, so it has to be an identifier
 everywhere: lowercase, starting with a letter.
