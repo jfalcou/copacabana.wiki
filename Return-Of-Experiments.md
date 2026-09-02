@@ -59,8 +59,6 @@ warnings naming a file and ignored everything Doxygen says about the configurati
 | 4 | doc blocks behind a `PREDEFINED` guard belonging to another project, in a Doxyfile copied and never adapted | the shared fragment, which derives the guard from the project's own name |
 | 1 | Godbolt button sending every example to another library's dependencies | `GODBOLT_LIBRARIES`, declared in CMake rather than buried in a copied HTML header |
 | 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing | `GODBOLT_OPTIONS`, same reason — one place to read rather than six |
-| 9 | `@var` blocks naming a different function than the one they document, so the function is absent from the published documentation | nothing. Doxygen does not complain: the name exists, it is just not theirs |
-| 2 | aliases pointing into a library the project does not depend on | nothing. Reading found them |
 
 ## What is left
 
