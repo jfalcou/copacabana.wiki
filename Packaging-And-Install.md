@@ -1,4 +1,4 @@
-Four functions turn a source tree into something installable, findable and packaged.
+Turning a source tree into something installable, findable and packaged.
 
 ## `copa_project_version`
 
