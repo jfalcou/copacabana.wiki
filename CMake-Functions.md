@@ -5,38 +5,30 @@ a misspelled `DESTINATON` fails where it was written rather than taking a defaul
 
 **Shipping it.**
 
-| | |
-|---|---|
-| `copa_project_version` | version numbers and the version file |
-| `copa_setup_install` | interface target, install rules, package config |
-| `copa_setup_standalone` | flatten the library into one header |
-| `copa_setup_cpack` | `.deb`, `.rpm` and `.zip` packages |
+- `copa_project_version` — version numbers and the version file
+- `copa_setup_install` — interface target, install rules, package config
+- `copa_setup_standalone` — flatten the library into one header
+- `copa_setup_cpack` — `.deb`, `.rpm` and `.zip` packages
 
 **Testing it.**
 
-| | |
-|---|---|
-| `copa_setup_test_targets` | declare the aggregate everything gathers under |
-| `copa_glob_unit` | one executable per source file, from a glob |
-| `copa_make_unit` | the same, from an explicit list |
-| `copa_make_single_unit` | several sources into one executable |
-| `copa_glob_failure_unit` | one test per source that has to be rejected, from a glob |
-| `copa_make_failure_unit` | the same, for a named source |
+- `copa_setup_test_targets` — declare the aggregate everything gathers under
+- `copa_glob_unit` — one executable per source file, from a glob
+- `copa_make_unit` — the same, from an explicit list
+- `copa_make_single_unit` — several sources into one executable
+- `copa_glob_failure_unit` — one test per source that has to be rejected, from a glob
+- `copa_make_failure_unit` — the same, for a named source
 
 **Checking it.**
 
-| | |
-|---|---|
-| `copa_setup_sanitizers` | ASan, UBSan, TSan, MSan |
-| `copa_setup_coverage` | instrumentation, HTML report and JSON summary |
+- `copa_setup_sanitizers` — ASan, UBSan, TSan, MSan
+- `copa_setup_coverage` — instrumentation, HTML report and JSON summary
 
 **Living with it.**
 
-| | |
-|---|---|
-| `copa_setup_doxygen` | documentation target, styled |
-| `copa_setup_pch` | precompiled header |
-| `copa_setup_precommit_hooks` | install the git hooks |
+- `copa_setup_doxygen` — documentation target, styled
+- `copa_setup_pch` — precompiled header
+- `copa_setup_precommit_hooks` — install the git hooks
 
 None of them is mandatory and none depends on the others being used, except for the three
 orderings listed at the end. Take `copa_glob_unit` alone if that is all you want.
