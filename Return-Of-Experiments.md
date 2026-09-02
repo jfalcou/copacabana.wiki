@@ -50,17 +50,17 @@ Migration is a reading pass over things nobody had read in a while. None of thes
 had been in production for months, under a warning count that was switched off, or that read only the
 warnings naming a file and ignored everything Doxygen says about the configuration itself.
 
-| | |
-|---|---|
-| 16 | `@addtogroup` commands turned into `@agmtogroup`, `@subtogroup` and their like, each header made from a copy of another with the function name replaced everywhere |
-| 9 | `@var` blocks naming a different function than the one they document — the functions were absent from the published documentation entirely |
-| 91 | `@godbolt` directives naming an example file nobody ever wrote |
-| 4 | doc blocks behind a `PREDEFINED` guard belonging to another project, in a Doxyfile copied and never adapted |
-| 4 | unclosed backticks and `@code` blocks swallowing the rest of their own comment |
-| 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing |
-| 2 | aliases pointing into a library the project does not depend on |
-| 1 | Doxygen group declared inside itself |
-| 1 | Godbolt button sending every example to another library's dependencies |
+| | what it was | what settles it |
+|---|---|---|
+| 16 | `@addtogroup` commands turned into `@agmtogroup`, `@subtogroup` and their like, each header made from a copy of another with the function name replaced everywhere | `documentation.yml`, which reports what Doxygen said on every pull request |
+| 4 | unclosed backticks and `@code` blocks swallowing the rest of their own comment | the same |
+| 1 | Doxygen group declared inside itself | the same |
+| 91 | `@godbolt` directives naming an example file nobody ever wrote | `@godbolt_todo`, which renders the name of the missing file rather than asking Doxygen for it |
+| 4 | doc blocks behind a `PREDEFINED` guard belonging to another project, in a Doxyfile copied and never adapted | the shared fragment, which derives the guard from the project's own name |
+| 1 | Godbolt button sending every example to another library's dependencies | `GODBOLT_LIBRARIES`, declared in CMake rather than buried in a copied HTML header |
+| 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing | `GODBOLT_OPTIONS`, same reason — one place to read rather than six |
+| 9 | `@var` blocks naming a different function than the one they document, so the function is absent from the published documentation | nothing. Doxygen does not complain: the name exists, it is just not theirs |
+| 2 | aliases pointing into a library the project does not depend on | nothing. Reading found them |
 
 ## What is left
 
