@@ -16,6 +16,3 @@ The CMake and CI infrastructure a C++ library needs, written once.
 |---|---|
 | [Starting A Project](Starting-A-Project) | the scaffolder, for a repository that does not exist yet |
 | [Return Of Experiments](Return-Of-Experiments) | what six libraries adopting this measured, and what it cost them |
-
-The [README](https://github.com/jfalcou/copacabana#readme) has what a consumer needs to get started, and
-nothing else.

@@ -4,7 +4,7 @@ matrices.
 ```yaml
 jobs:
   documentation:
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@<sha> # v4
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@<sha> # v6
     with:
       project: mylib
 ```

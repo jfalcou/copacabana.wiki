@@ -1,13 +1,13 @@
 For the workflows you keep yourself — the platform matrices — two actions wrap the preset dance:
 
 ```yaml
-- uses: jfalcou/copacabana/.github/actions/config@<sha> # v4
+- uses: jfalcou/copacabana/.github/actions/config@<sha> # v6
   with:
     preset: ${{ matrix.compiler.preset }}
     config: ${{ matrix.options }}
     targets: mylib-test          # omit to build the preset default target
 
-- uses: jfalcou/copacabana/.github/actions/test@<sha> # v4
+- uses: jfalcou/copacabana/.github/actions/test@<sha> # v6
   with:
     preset: ${{ matrix.compiler.preset }}
     config: ${{ matrix.options }}
