@@ -10,13 +10,13 @@ copa_project_version([MAJOR <n>] [MINOR <n>] [PATCH <n>] [REPOSITORY <url>] [QUI
 
 **Parameters**
 
-| | default | |
+| name | default | effect |
 |---|---|---|
-| `MAJOR` | `0` | |
-| `MINOR` | `1` | |
+| `MAJOR` | `0` | the major number |
+| `MINOR` | `1` | the minor number |
 | `PATCH` | `0` | a patch level, which need not be a number: `3a` is valid |
 | `REPOSITORY` | none | where the project lives |
-| `QUIET` | | silence its `message(STATUS ...)` |
+| `QUIET` | off | silence its `message(STATUS ...)` |
 
 **Sets** `PROJECT_VERSION`, `PROJECT_VERSION_MAJOR`, `PROJECT_VERSION_MINOR` and
 `PROJECT_VERSION_PATCH` in the calling scope, under the names `project(VERSION)` would have used.
@@ -44,14 +44,14 @@ copa_setup_install( LIBRARY <name>
 
 **Parameters**
 
-| | default | |
+| name | default | effect |
 |---|---|---|
 | `LIBRARY` | required | target and package name |
 | `NAMESPACE` | `LIBRARY` | the alias prefix |
-| `FEATURES` | | compile features carried by the interface target |
-| `INCLUDE` | | header directories to install |
-| `DOC` | | files installed next to the headers, typically the licence |
-| `LIB` | | extra files dropped in the library directory |
+| `FEATURES` | none | compile features carried by the interface target |
+| `INCLUDE` | none | header directories to install |
+| `DOC` | none | files installed next to the headers, typically the licence |
+| `LIB` | none | extra files dropped in the library directory |
 | `COMPATIBILITY` | `SameMajorVersion` | so 4.0.1 answers a request for 4.0 |
 | `ARCH_INDEPENDENT` | `YES` | `share/<name>` rather than `lib/cmake/<name>` |
 | `DESTINATION` | derived from the above | overrides that choice outright |
@@ -89,15 +89,15 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 
 **Parameters**
 
-| | default | |
+| name | default | effect |
 |---|---|---|
-| `FILE` | | the root header to flatten |
-| `SOURCE` | | the include directory |
-| `ROOT` | | the subdirectory inside it |
-| `TARGET` | `standalone` | |
-| `OUTPUT` | | where to write it, as an absolute directory |
-| `DESTINATION` | | the same, relative to the source tree |
-| `QUIET` | | silence its `message(STATUS ...)` |
+| `FILE` | required | the root header to flatten |
+| `SOURCE` | required | the include directory |
+| `ROOT` | required | the subdirectory inside it |
+| `TARGET` | `standalone` | the target name |
+| `OUTPUT` | none | where to write it, as an absolute directory |
+| `DESTINATION` | none | the same, relative to the source tree |
+| `QUIET` | off | silence its `message(STATUS ...)` |
 
 **Creates** the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`. Give one or the other.
 
@@ -113,14 +113,14 @@ copa_setup_cpack( [VENDOR <name>] [DESCRIPTION <text>] [MAINTAINER <who>] [LICEN
 
 **Parameters**
 
-| | default | |
+| name | default | effect |
 |---|---|---|
-| `VENDOR` | `Copacabana User` | |
-| `DESCRIPTION` | a generic line | |
-| `MAINTAINER` | `VENDOR` | |
-| `LICENSE_FILE` | | |
-| `DEB_DEPENDENCIES` | | in dpkg's own syntax |
-| `RPM_DEPENDENCIES` | | in rpm's own syntax |
-| `QUIET` | | silence its `message(STATUS ...)` |
+| `VENDOR` | `Copacabana User` | who packaged it |
+| `DESCRIPTION` | a generic line | the package summary |
+| `MAINTAINER` | `VENDOR` | who to write to about it |
+| `LICENSE_FILE` | none | shipped in the package |
+| `DEB_DEPENDENCIES` | none | in dpkg's own syntax |
+| `RPM_DEPENDENCIES` | none | in rpm's own syntax |
+| `QUIET` | off | silence its `message(STATUS ...)` |
 
 **Sets** `CPACK_GENERATOR` to `TGZ;DEB;RPM`, so one `cpack` run produces all three.
