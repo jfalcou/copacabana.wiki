@@ -10,7 +10,7 @@ copa_project_version([MAJOR <n>] [MINOR <n>] [PATCH <n>] [REPOSITORY <url>] [QUI
 
 **Parameters**
 
-| name | default | effect |
+| Name | Default | Effect |
 |---|---|---|
 | `MAJOR` | `0` | the major number |
 | `MINOR` | `1` | the minor number |
@@ -18,9 +18,11 @@ copa_project_version([MAJOR <n>] [MINOR <n>] [PATCH <n>] [REPOSITORY <url>] [QUI
 | `REPOSITORY` | none | where the project lives |
 | `QUIET` | off | silence its `message(STATUS ...)` |
 
-**Sets** `PROJECT_VERSION`, `PROJECT_VERSION_MAJOR`, `PROJECT_VERSION_MINOR` and
-`PROJECT_VERSION_PATCH` in the calling scope, under the names `project(VERSION)` would have used.
-`COPA_PROJECT_REPOSITORY` carries the repository to whoever needs it.
+**Sets**
+
+- `PROJECT_VERSION` and its `_MAJOR`, `_MINOR` and `_PATCH` parts, under the names `project(VERSION)`
+  would have used
+- `COPA_PROJECT_REPOSITORY`, which carries the repository to whoever needs it
 
 **Notes**
 
@@ -44,7 +46,7 @@ copa_setup_install( LIBRARY <name>
 
 **Parameters**
 
-| name | default | effect |
+| Name | Default | Effect |
 |---|---|---|
 | `LIBRARY` | required | target and package name |
 | `NAMESPACE` | `LIBRARY` | the alias prefix |
@@ -64,8 +66,10 @@ copa_setup_install( LIBRARY <name>
 - under the install prefix: the headers, `<name>-config.cmake`, `<name>-config-version.cmake` and
   `<name>-targets.cmake`
 
-**Requires** your headers under `<source>/include`, which is what the build interface points at. It
-does not complain until install time.
+**Requires**
+
+- your headers under `<source>/include`, which is what the build interface points at, and which is not
+  complained about until install time
 
 **Notes**
 
@@ -89,7 +93,7 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 
 **Parameters**
 
-| name | default | effect |
+| Name | Default | Effect |
 |---|---|---|
 | `FILE` | required | the root header to flatten |
 | `SOURCE` | required | the include directory |
@@ -99,7 +103,9 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 | `DESTINATION` | none | the same, relative to the source tree |
 | `QUIET` | off | silence its `message(STATUS ...)` |
 
-**Creates** the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`. Give one or the other.
+**Creates**
+
+- the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`, one or the other being given
 
 ## `copa_setup_cpack`
 
@@ -113,7 +119,7 @@ copa_setup_cpack( [VENDOR <name>] [DESCRIPTION <text>] [MAINTAINER <who>] [LICEN
 
 **Parameters**
 
-| name | default | effect |
+| Name | Default | Effect |
 |---|---|---|
 | `VENDOR` | `Copacabana User` | who packaged it |
 | `DESCRIPTION` | a generic line | the package summary |
@@ -123,4 +129,6 @@ copa_setup_cpack( [VENDOR <name>] [DESCRIPTION <text>] [MAINTAINER <who>] [LICEN
 | `RPM_DEPENDENCIES` | none | in rpm's own syntax |
 | `QUIET` | off | silence its `message(STATUS ...)` |
 
-**Sets** `CPACK_GENERATOR` to `TGZ;DEB;RPM`, so one `cpack` run produces all three.
+**Sets**
+
+- `CPACK_GENERATOR` to `TGZ;DEB;RPM`, so one `cpack` run produces all three
