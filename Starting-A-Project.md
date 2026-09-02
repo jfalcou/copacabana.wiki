@@ -31,8 +31,8 @@ a project that needs one row of it:
 | `intel` | `icpx`, `icpx-sycl` |
 
 A name that is not a group is taken as a preset of its own, so `--presets native,nvcc` writes the native
-row plus `nvcc`. The script warns about an unknown group when you do that, and writes the preset anyway.
-What lands in `CMakePresets.json` is what you asked for and nothing else.
+row plus `nvcc`. A name that is neither is reported. What lands in `CMakePresets.json` is what you asked
+for and nothing else.
 
 `--no-standalone` leaves out the single-header target for a library that cannot be flattened into one.
 
