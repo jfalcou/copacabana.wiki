@@ -1,6 +1,10 @@
 The other pages say what each function takes. This one says what comes out, measured on the example
 this repository builds in its own CI.
 
+That example wears two hats: it is a project to copy from, and it is how Copacabana tests itself. The
+`copa_expect` calls in it belong to the second — they assert what Copacabana left behind, and come from
+`test/assertions.cmake` rather than from anything a consumer includes. Leave them out.
+
 ## The test targets
 
 `copa_glob_unit` walks a pattern and makes one executable per source, named after its path with the
