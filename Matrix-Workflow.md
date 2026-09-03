@@ -40,7 +40,7 @@ And a row:
 | `image` | the file's | its own image tag |
 | `setup` | none | a script sourced before anything else, `/opt/intel/oneapi/setvars.sh` |
 | `wrapper` | none | a wrapper cmake runs through, `emcmake` |
-| `args` | none | extra configure arguments, appended after the preset; quotes are honoured, so `-G "Visual Studio 17 2022"` reaches cmake as one argument |
+| `args` | none | extra configure arguments, appended after the preset |
 | `test` | `true` | `false` builds and stops, for executables made for another machine |
 | `memcheck` | the file's | `false` keeps this row out of valgrind |
 
@@ -67,8 +67,7 @@ rows:
 
 **Notes**
 
-- `directory` and the quoting of `args` are on `main` and not in v7 yet. Pin the SHA of the commit
-  carrying them until the next tag.
+- `directory` is on `main` and not in v7 yet. Pin the SHA of the commit carrying it until the next tag.
 
 - A reusable workflow takes no list as input, only strings, numbers and booleans. The matrix cannot be
   passed, so it is read: a first job checks the file out of your repository and hands the rows to the
