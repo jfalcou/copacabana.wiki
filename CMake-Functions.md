@@ -1,4 +1,4 @@
-Everything copacabana adds to CMake, in four pages.
+Everything copacabana adds to CMake, in five pages.
 
 **[Packaging and install](Packaging-And-Install).**
 
@@ -20,6 +20,11 @@ Everything copacabana adds to CMake, in four pages.
 
 - [`copa_setup_sanitizers`](Sanitizers-And-Coverage#copa_setup_sanitizers): ASan, UBSan, TSan, MSan
 - [`copa_setup_coverage`](Sanitizers-And-Coverage#copa_setup_coverage): instrumentation, HTML report and JSON summary
+
+**[Compile cost](Compile-Cost).**
+
+- [`copa_setup_compile_cost`](Compile-Cost#copa_setup_compile_cost): peak memory and CPU time of every unit, with a delta
+- [`copa_setup_time_trace`](Compile-Cost#copa_setup_time_trace): where that cost goes, by template and function
 
 **[Documentation and tooling](Documentation-And-Tooling).**
 
@@ -50,8 +55,9 @@ endif()
 
 ## Ordering
 
-Three calls depend on when they run, and the failure when they are wrong does not say so:
+Four calls depend on when they run, and the failure when they are wrong does not say so:
 
 1. `copa_setup_test_targets()` **before** any `copa_glob_unit` / `copa_make_unit`.
 2. `copa_setup_sanitizers()` **before** `add_subdirectory(test)`, so the units are created with the flags.
 3. `copa_setup_coverage()` **after** `add_subdirectory(test)`, so the test targets it depends on exist.
+4. `copa_setup_compile_cost()` and `copa_setup_time_trace()` **after** it as well, for the same reason.

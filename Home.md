@@ -6,6 +6,7 @@ The CMake and CI infrastructure a C++ library needs, written once.
   - [Packaging And Install](Packaging-And-Install): version, install rules, package config, standalone header, CPack
   - [Test Targets](Test-Targets): the aggregates, the units, and the sources that have to be rejected
   - [Sanitizers And Coverage](Sanitizers-And-Coverage): the instrumentation and what reports on it
+  - [Compile Cost](Compile-Cost): what every unit costs to compile, and where that cost goes
   - [Documentation And Tooling](Documentation-And-Tooling): doxygen, the precompiled header, the git hooks
 - [Reusable Workflows](Reusable-Workflows): the workflows a consumer calls by `uses:`
 - [Composite Actions](Composite-Actions): `config` and `test`, for the matrices a project keeps
