@@ -40,7 +40,7 @@ And a row:
 | `image` | the file's | its own image tag |
 | `setup` | none | a script sourced before anything else, `/opt/intel/oneapi/setvars.sh` |
 | `wrapper` | none | a wrapper cmake runs through, `emcmake` |
-| `args` | none | extra configure arguments, appended after the preset |
+| `args` | none | extra configure arguments, appended after the preset; `$GITHUB_WORKSPACE` in them names the checkout root |
 | `test` | `true` | `false` builds and stops, for executables made for another machine |
 | `memcheck` | the file's | `false` keeps this row out of valgrind |
 
