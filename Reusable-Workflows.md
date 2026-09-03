@@ -43,8 +43,8 @@ to put on the calling job.
 uses: jfalcou/copacabana/.github/workflows/coverage.yml@468da45ac73a026a4bca4510840ebe635aa66c2c # v6
 ```
 
-`vN` in every example on these pages stands for the tag you pin; as of this writing it is `v6`, and
-`compile-cost.yml` arrives with `v7`.
+`vN` in every example on these pages stands for the tag you pin; as of this writing it is `v7`, the
+first to carry `compile-cost.yml` and `matrix.yml`.
 
 SonarCloud's `githubactions:S7637` fails the quality gate on a `uses:` pinned to a tag from outside a
 trusted organisation, and any external repository is outside. Add a `.github/dependabot.yml` for
