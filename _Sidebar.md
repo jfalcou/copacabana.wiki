@@ -15,6 +15,7 @@
   - [Coverage](Coverage-Workflow)
   - [Pre-commit](Precommit-Workflow)
   - [Compile Cost](Compile-Cost-Workflow)
+  - [Matrix](Matrix-Workflow)
 - [Composite Actions](Composite-Actions)
 - [Presets](Presets)
 - [The Doxyfile](The-Doxyfile)

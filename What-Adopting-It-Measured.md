@@ -60,9 +60,10 @@ warnings naming a file and ignored everything Doxygen says about the configurati
 | 1 | Godbolt button sending every example to another library's dependencies | `GODBOLT_LIBRARIES`, declared in CMake rather than buried in a copied HTML header |
 | 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing | `GODBOLT_OPTIONS`, same reason: one place to read rather than six |
 
-## What is left
+## What was left, and how it went
 
 The platform matrices, `linux`, `macos`, `windows` and `nvidia`: 904 lines across the six, most of it
-the same job written six times. Hosting it runs into a GitHub constraint, a reusable workflow taking
-no array as input, and the trade-off is open in
-[#19](https://github.com/jfalcou/copacabana/issues/19), which carries the current state.
+the same job written six times. Hosting them ran into a GitHub constraint, a reusable workflow taking
+no array as input. The answer was not to pass the matrix but to read it: [`matrix.yml`](Matrix-Workflow)
+takes the path of a file the calling repository keeps, and the rows stay exactly as they were written,
+comments included. What each project keeps is its rows; the job around them is written once.

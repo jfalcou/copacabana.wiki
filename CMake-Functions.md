@@ -3,6 +3,7 @@ Everything copacabana adds to CMake, in five pages.
 **[Packaging and install](Packaging-And-Install).**
 
 - [`copa_project_version`](Packaging-And-Install#copa_project_version): version numbers, and where the project lives
+- [`copa_add_option`](Packaging-And-Install#copa_add_option-and-copa_show_options): an option the summary cannot forget, and `copa_show_options` to print it
 - [`copa_setup_install`](Packaging-And-Install#copa_setup_install): interface target, install rules, package config
 - [`copa_setup_standalone`](Packaging-And-Install#copa_setup_standalone): flatten the library into one header
 - [`copa_setup_cpack`](Packaging-And-Install#copa_setup_cpack): `.tar.gz`, `.deb` and `.rpm` packages

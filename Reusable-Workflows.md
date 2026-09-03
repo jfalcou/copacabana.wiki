@@ -11,6 +11,7 @@ and what it leaves behind.
 | `coverage.yml` | runs the suite under coverage and writes the rates in the job summary | [Coverage](Coverage-Workflow) |
 | `precommit.yml` | runs your hooks over every file, on a bare runner | [Pre-commit](Precommit-Workflow) |
 | `compile-cost.yml` | measures what every unit costs to compile, and the delta against `main` | [Compile Cost](Compile-Cost-Workflow) |
+| `matrix.yml` | runs a platform matrix, the rows staying in a file of yours | [Matrix](Matrix-Workflow) |
 
 ## What they share
 
@@ -57,6 +58,7 @@ unnoticed.
 
 ## The matrices stay with you
 
-The platform matrices, `linux`, `macos`, `windows`, name your compilers, presets and images, and they
-stay in your repository. What they share is wrapped in the two [composite actions](Composite-Actions),
-`config` and `test`, that every matrix job calls.
+The platform matrices name your compilers, presets and images, and they stay in your repository,
+as files under `.github/matrices/` that [`matrix.yml`](Matrix-Workflow) reads. A project keeping its
+own matrix workflows instead has the two [composite actions](Composite-Actions), `config` and
+`test`, for what every job of theirs shares.

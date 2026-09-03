@@ -25,11 +25,11 @@ copa_setup_compile_cost( <target> [PREFIX <name>] [DEPENDS <target>] [BASELINE <
 
 - `<prefix>-compile-cost`, which drops the CSV and rebuilds `DEPENDS` from a clean tree
 - `<prefix>-compile-cost-report`, which turns the CSV into `compile-cost/summary.md`, written for a job
-  summary, and `compile-cost/full.md`, one row per unit, both under the build tree
+  summary, and `compile-cost/<prefix>-compile-cost.md`, one row per unit, both under the build tree
 
 **Sets**
 
-- `-fproc-stat-report=<build>/compile-cost/compile-cost.csv` as an `INTERFACE` compile option
+- `-fproc-stat-report=<build>/compile-cost/<prefix>-compile-cost.csv` as an `INTERFACE` compile option
 
 **Notes**
 

@@ -1,4 +1,6 @@
-For the workflows you keep yourself (the platform matrices) two actions wrap the preset dance:
+For a matrix workflow you keep yourself, two actions wrap the preset dance. The hosted
+[`matrix.yml`](Matrix-Workflow) does the same from a file of rows, and is the shorter way; these are
+for a job it does not cover.
 
 ```yaml
 - uses: jfalcou/copacabana/.github/actions/config@<sha> # vN

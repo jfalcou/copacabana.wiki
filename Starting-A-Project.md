@@ -53,17 +53,17 @@ On GitHub, `.github/workflows/` holds:
 
 - `ci.yml`, the gate and the matrices: the [hosted pre-commit](Precommit-Workflow) named `Meta Checks`,
   a job that generates the standalone header and compiles against it, the
-  [sanitizers](Sanitizers-Workflow) and the [coverage](Coverage-Workflow), and then `linux.yml`,
-  `macos.yml` and `windows.yml`, which wait on the first three and drive the presets through the
-  [composite actions](Composite-Actions)
+  [sanitizers](Sanitizers-Workflow) and the [coverage](Coverage-Workflow), and then three calls to
+  the [hosted matrix](Matrix-Workflow), which wait on the first three and read
+  `.github/matrices/linux.yml`, `macos.yml` and `windows.yml`, the rows of each platform
 - `documentation.yml`, calling the [hosted one](Documentation-Workflow) with `coverage: true`
 - `integration.yml`, calling the [hosted one](Integration-Workflow) on a push to `main`
 - `standalone.yml`, calling the [hosted publisher](Standalone-Workflow) on a push to `main`, left out
   with `--no-standalone`
 
 plus `.github/dependabot.yml`, which keeps every `uses:` SHA and its `# vN` comment maintained, and the
-issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a workflow
-with no preset left goes too, along with the job that called it.
+issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a matrix
+file with no row left goes too, along with the job that read it.
 
 ## The first day
 

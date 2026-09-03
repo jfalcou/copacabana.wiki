@@ -31,6 +31,51 @@ copa_project_version([MAJOR <n>] [MINOR <n>] [PATCH <n>] [REPOSITORY <url>] [QUI
 - `REPOSITORY` is what the GitHub corner of the generated documentation links to. Without it no corner
   is drawn: copacabana knows the project's name, not who owns it.
 
+## `copa_add_option` and `copa_show_options`
+
+Declares an option and remembers it, so that the summary a configure prints cannot miss one.
+
+```cmake
+copa_add_option( <name> <help> <default> [LABEL <text>] )
+copa_show_options( [QUIET] )
+```
+
+**Parameters**
+
+| Name | Default | Effect |
+|---|---|---|
+| `<name>`, `<help>`, `<default>` | required | the three arguments of `option()`, and that is what is called |
+| `LABEL` | the name without the project's prefix, as words | what the summary calls it: `MYLIB_COMPILE_COST` reads `Compile cost` |
+| `QUIET` | off | print nothing; the project's own `<PROJECT>_QUIET` does the same without being passed |
+
+**Sets**
+
+- the option, exactly as `option()` would
+- a per-project list of what was declared, in order, and the label of each
+- `<PROJECT>_QUIET`, declared by `copa_show_options` since that is what reads it: one switch for the
+  whole configure output, existing whether or not the project thought of it, and absent from the
+  summary it silences
+
+**Creates**
+
+- with `copa_show_options`, the block a configure prints, the build type first when there is one,
+  then one aligned line per option:
+
+  ```
+  -- [MYLIB] - Building in Debug mode
+  -- [MYLIB] - Unit tests   : ON (via MYLIB_BUILD_TEST)
+  -- [MYLIB] - Compile cost : OFF (via MYLIB_COMPILE_COST)
+  ```
+
+**Notes**
+
+- A call converts from `option()` by changing the word. The point is the memory: the summary used to be
+  written by hand, one `message()` per option, and the last option added was the one it forgot.
+- The list is kept per project, so a build holding two consumers, a library and the test framework it
+  pulls, prints each one's options under its own name.
+- Declare the options after `copacabana.cmake` is included, since the function comes from there, and
+  read them after: a `SAMPLE_BUILD_TEST` tested before its declaration is undefined outside a preset.
+
 ## `copa_setup_install`
 
 Declares the library as a package: an interface target, its alias, the install rules, and the CMake

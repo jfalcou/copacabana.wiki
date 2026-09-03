@@ -8,7 +8,7 @@ contract: which names are expected, by whom, and what each has to turn on.
 | `gcc-sanitize`, `clang-sanitize` | [`sanitizers.yml`](Sanitizers-Workflow) | reach `copa_setup_sanitizers` with `ENABLE_ASAN` and `ENABLE_UBSAN` |
 | `gcc-coverage` | [`coverage.yml`](Coverage-Workflow), [`documentation.yml`](Documentation-Workflow) with `coverage: true` | reach `copa_setup_coverage`, in `Debug` |
 | `clang-compile-cost` | [`compile-cost.yml`](Compile-Cost-Workflow), unless `preset` says otherwise | reach `copa_setup_compile_cost`, configured like the rest of the CI |
-| whatever the matrices name | your `linux.yml`, `macos.yml`, `windows.yml`, through the [composite actions](Composite-Actions) | exist as both a configure and a build preset |
+| whatever the matrices name | [`matrix.yml`](Matrix-Workflow), reading your `.github/matrices/*.yml` | exist as both a configure and a build preset |
 
 `documentation.yml`, `integration.yml` and `package-standalone.yml` use no preset: they configure with
 `-D<PROJECT>_BUILD_TEST=OFF` and build one target.

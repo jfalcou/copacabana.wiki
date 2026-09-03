@@ -37,8 +37,10 @@ jobs:
 - a job summary with the count of units, the CPU in all, the heaviest unit, the median and the ninth
   decile of peak memory, and the three heaviest units of every module; on a pull request, what grew
   against `main` comes first
-- on a push to `main`, a `compile-cost-reference` artifact holding the CSV and the full table, kept
-  90 days; on a pull request, a `compile-cost` artifact with the same two files, kept 14 days
+- on a push to `main`, a `<project>-compile-cost-reference` artifact holding
+  `<project>-compile-cost.csv` and `<project>-compile-cost.md`, kept 90 days; on a pull request, a
+  `<project>-compile-cost` artifact with the same two files, kept 14 days, named so that a file
+  downloaded from a run says whose it is
 
 **Notes**
 
