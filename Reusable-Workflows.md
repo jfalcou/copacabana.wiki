@@ -1,25 +1,23 @@
 Called from your own `.github/workflows/`, they carry the steps; you keep the triggers and the
-matrices.
+matrices. One page per workflow, each with the call, its inputs, what it expects of your repository
+and what it leaves behind.
 
-```yaml
-jobs:
-  documentation:
-    uses: jfalcou/copacabana/.github/workflows/documentation.yml@<sha> # v6
-    with:
-      project: mylib                          # lowercased, always
-      image: ghcr.io/acme/toolchain:2026.03   # defaults to ghcr.io/jfalcou/compilers:v10
-      coverage: true                          # ship the coverage report alongside the pages
-      min-parsed-files: 40                    # a run parsing fewer than this proves nothing
+| Workflow | Does | Page |
+|---|---|---|
+| `documentation.yml` | builds the Doxygen site, reports what Doxygen said on a pull request, deploys it on a push | [Documentation](Documentation-Workflow) |
+| `integration.yml` | checks that the project is consumable installed, through FetchContent and through CPM | [Integration](Integration-Workflow) |
+| `package-standalone.yml` | regenerates the single header and pushes it to the `standalone` branch | [Standalone](Standalone-Workflow) |
+| `sanitizers.yml` | runs the suite under ASan and UBSan, on gcc and on clang | [Sanitizers](Sanitizers-Workflow) |
+| `coverage.yml` | runs the suite under coverage and writes the rates in the job summary | [Coverage](Coverage-Workflow) |
+| `precommit.yml` | runs your hooks over every file, on a bare runner | [Pre-commit](Precommit-Workflow) |
+| `compile-cost.yml` | measures what every unit costs to compile, and the delta against `main` | [Compile Cost](Compile-Cost-Workflow) |
 
-  precommit:
-    name: Meta Checks
-    uses: jfalcou/copacabana/.github/workflows/precommit.yml@<sha> # v6
-```
+## What they share
 
-`project` is lowercased because CMake options are derived from it in upper case, targets and paths
-in lower.
+**`project` is lowercased**, always. CMake options are derived from it in upper case, `MYLIB_BUILD_TEST`,
+and targets and paths in lower, `mylib-doxygen`, `build/mylib.hpp`.
 
-`image` is a full container reference, defaulting to `ghcr.io/jfalcou/compilers:v10` from
+**`image`** is a full container reference, defaulting to `ghcr.io/jfalcou/compilers:v10` from
 [jfalcou/compilers](https://github.com/jfalcou/compilers), which carries:
 
 - GCC 14, Clang 19 and 20
@@ -27,51 +25,38 @@ in lower.
 - Emscripten, for WebAssembly
 - CMake, Ninja, Doxygen and `gcovr`
 
-Point the input at your own and nothing here cares, as long as it carries what the job needs:
+Point the input at your own and nothing here cares, as long as it carries what the job needs: a
+compiler and CMake for all of them, Doxygen for the documentation, `gcovr` for the coverage. Only
+`precommit.yml` takes no image, since it runs on a bare runner.
 
-- a compiler and CMake, for all of them
-- Doxygen, for `documentation.yml`
-- `gcovr`, for `coverage.yml`
+**A called workflow gets no more permissions than its caller grants.** Two of them need more than the
+read-only default: the documentation deploys and the standalone pushes, both with `contents: write`,
+and the compile cost reads an artifact off another run, with `actions: read`. Each page says what
+to put on the calling job.
 
-All but `precommit.yml`, which runs on a bare runner, take `image`. Beyond that:
+## Pinning
 
-| workflow | its own inputs | what it does |
-|---|---|---|
-| `documentation.yml` | `project`, `coverage`, `min-parsed-files` | builds `<project>-doxygen`, reports what Doxygen said, deploys to gh-pages |
-| `integration.yml` | `project`, `cxx-compiler`, `cxx-flags` | checks the installed, FetchContent and CPM paths |
-| `package-standalone.yml` | `project` | regenerates the single header and pushes the `standalone` branch |
-| `sanitizers.yml` | `build-targets`, `test-targets` | ASan and UBSan, on gcc and clang |
-| `coverage.yml` | `project`, `build-targets` | runs the coverage target and writes a job summary |
-| `precommit.yml` | `python-version`, `pre-commit-version` | runs your hooks over every file |
-| `compile-cost.yml` | `project`, `preset`, `jobs` | measures what every unit costs to compile, and the delta against `main` |
+**Pin by full commit SHA with the tag in a trailing comment**, not by tag:
 
-What each expects of your repository:
+```yaml
+uses: jfalcou/copacabana/.github/workflows/coverage.yml@468da45ac73a026a4bca4510840ebe635aa66c2c # v6
+```
 
-- **`documentation.yml`**: the `<PROJECT>_BUILD_DOCUMENTATION` option and the `<project>-doxygen`
-  target, both of which `copa_setup_doxygen` gives you. With `coverage: true` it ships the
-  coverage report alongside. Both have to reach gh-pages in a single deployment, or one wipes the
-  other out, which is why coverage rides along here rather than deploying on its own.
-- **`integration.yml`**: `test/integration/{install,fetch,cpm}-test/`, each a small project
-  consuming yours that way.
-- **`package-standalone.yml`**: a `<project>-standalone` target and a `standalone` branch.
-- **`sanitizers.yml`**: the presets `gcc-sanitize` and `clang-sanitize`.
-- **`coverage.yml`**: the preset `gcc-coverage` and the targets `copa_setup_coverage` generates.
-- **`compile-cost.yml`**: a preset turning the measurement on, `clang-compile-cost` unless `preset`
-  says otherwise, the targets `copa_setup_compile_cost` generates, and `permissions: actions: read`
-  on the calling job. A push to `main` leaves the reference, kept 90 days; a pull request downloads it
-  and reports the delta in its job summary. Reading an artifact off another run is outside the
-  `contents` scope the token defaults to, and a called workflow gets no more than its caller grants.
-  The preset decides whether the figures mean anything: it has to configure the build the way the
-  rest of the CI does, same toolchain, same ISA, same defines. `jobs` defaults to 2, which is what a
-  4 core, 15 GiB hosted runner carries for units peaking above 3 GiB.
+`vN` in every example on these pages stands for the tag you pin; as of this writing it is `v6`, and
+`compile-cost.yml` arrives with `v7`.
 
-**Pin by full commit SHA with the tag in a trailing comment**, not by tag. SonarCloud's
-`githubactions:S7637` fails the quality gate on a `uses:` pinned to a tag from outside a trusted
-organisation, and any external repository is outside. Add a `.github/dependabot.yml` for
-the `github-actions` ecosystem so the SHA and its comment get maintained; pinning by SHA then
-costs no more than pinning by tag.
+SonarCloud's `githubactions:S7637` fails the quality gate on a `uses:` pinned to a tag from outside a
+trusted organisation, and any external repository is outside. Add a `.github/dependabot.yml` for
+the `github-actions` ecosystem so the SHA and its comment get maintained; pinning by SHA then costs
+no more than pinning by tag.
 
-**One trap when writing the integration tests.** Pin what your dependencies read inside those
-`CMakeLists.txt`: `CPMAddPackage` carries `OPTIONS`, `FetchContent` carries nothing, so a bare
-`FetchContent_MakeAvailable(dep)` leaves the dependency's own test suite registered in your
-CTest, and the integration run turns into a full test run of everything you depend on.
+That pin is one of two. The other is the `GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` in your
+`cmake/dependencies.cmake`, which no Dependabot ecosystem knows about. Keep the two on the same tag:
+a workflow written for one release calling CMake functions of another is how they drift apart
+unnoticed.
+
+## The matrices stay with you
+
+The platform matrices, `linux`, `macos`, `windows`, name your compilers, presets and images, and they
+stay in your repository. What they share is wrapped in the two [composite actions](Composite-Actions),
+`config` and `test`, that every matrix job calls.

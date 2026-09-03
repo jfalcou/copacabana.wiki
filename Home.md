@@ -9,10 +9,16 @@ The CMake and CI infrastructure a C++ library needs, written once.
   - [Compile Cost](Compile-Cost): what every unit costs to compile, and where that cost goes
   - [Documentation And Tooling](Documentation-And-Tooling): doxygen, the precompiled header, the git hooks
 - [Reusable Workflows](Reusable-Workflows): the workflows a consumer calls by `uses:`
+  - [Documentation](Documentation-Workflow), [Integration](Integration-Workflow), [Standalone](Standalone-Workflow)
+  - [Sanitizers](Sanitizers-Workflow), [Coverage](Coverage-Workflow), [Pre-commit](Precommit-Workflow), [Compile Cost](Compile-Cost-Workflow)
 - [Composite Actions](Composite-Actions): `config` and `test`, for the matrices a project keeps
+- [Presets](Presets): the names the workflows expect, and what each has to turn on
+- [The Doxyfile](The-Doxyfile): the ten lines a project keeps, and what the shared fragment decides
+- [Cards And Unfurling](Cards-And-Unfurling): what a link to the pages turns into, and the image behind it
 - [Project Anatomy](Project-Anatomy): the targets, the install tree and the packages a project ends up with
 
 ## Guides
 
-- [Starting A Project](Starting-A-Project): the scaffolder, for a repository that does not exist yet
-- [Return Of Experiments](Return-Of-Experiments): what six libraries adopting this measured
+- [Starting A Project](Starting-A-Project): the scaffolder, for a repository that does not exist yet, and the first day after
+- [Troubleshooting](Troubleshooting): what breaks, what it looks like, and what settles it
+- [What Adopting It Measured](What-Adopting-It-Measured): six libraries, before and after

@@ -62,32 +62,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
   or that has no doxygen to run, downloads nothing.
 - A `head.html` beside the `Doxyfile` is copied verbatim into the generated `<head>`, and nothing is
-  emitted without it. It is where the Open Graph and Twitter tags go: what a link to the pages unfurls
-  into is prose about the project and absolute URLs to where it is published, neither of which can be
-  worked out from here.
-
-  ```html
-  <meta name="description" content="What the library does, in one line" />
-  <link rel="canonical" href="https://example.org/mylib/" />
-  <meta property="og:title" content="MYLIB - What it is" />
-  <meta property="og:description" content="What the library does, in one line" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://example.org/mylib/" />
-  <meta property="og:image" content="https://example.org/mylib/card.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://example.org/mylib/card.png" />
-  ```
-
-  The image has to be listed in `HTML_EXTRA_FILES` to be published beside the pages, and both it and the
-  URLs have to be absolute: the sites that read these tags fetch them from elsewhere.
-
-- `tools/make-card.py` draws that image, from the logo and the same colour triplet:
-
-  ```bash
-  tools/make-card.py doc/logo.svg MYLIB --hue 189 --saturation 48 --lightness 48 --output doc/card.svg
-  ```
-
-  The PNG it produces is committed beside the `Doxyfile`, and nothing regenerates it at build time.
+  emitted without it. It is where the Open Graph tags and the social card go; see
+  [Cards And Unfurling](Cards-And-Unfurling).
 
 ## `copa_setup_pch`
 

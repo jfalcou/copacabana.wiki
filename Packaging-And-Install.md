@@ -98,14 +98,30 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 | `FILE` | required | the root header to flatten |
 | `SOURCE` | required | the include directory |
 | `ROOT` | required | the subdirectory inside it |
-| `TARGET` | `standalone` | the target name |
+| `TARGET` | `<project>-standalone` | the target name, lowercased project |
 | `OUTPUT` | none | where to write it, as an absolute directory |
 | `DESTINATION` | none | the same, relative to the source tree |
 | `QUIET` | off | silence its `message(STATUS ...)` |
 
 **Creates**
 
-- the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`, one or the other being given
+- the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`, one or the other being given, and
+  lists it among what `clean` removes
+
+**Requires**
+
+- a Python interpreter, `embed.py` being what does the flattening; without one the target is not
+  created and a status line says so
+
+**Notes**
+
+- `OUTPUT` is an absolute directory and `DESTINATION` a directory relative to the source tree, under
+  which `ROOT` is appended; give one or the other. `OUTPUT "${PROJECT_BINARY_DIR}"` keeps the header out
+  of the tree, `DESTINATION standalone` publishes it in it.
+- Leave `TARGET` alone: `<project>-standalone` is what the
+  [standalone workflow](Standalone-Workflow) builds, and the shape the doxygen and test targets take.
+- Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. A dependency's
+  headers stay as includes, which is what a single-header library that depends on another wants.
 
 ## `copa_setup_cpack`
 
@@ -131,4 +147,16 @@ copa_setup_cpack( [VENDOR <name>] [DESCRIPTION <text>] [MAINTAINER <who>] [LICEN
 
 **Sets**
 
-- `CPACK_GENERATOR` to `TGZ;DEB;RPM`, so one `cpack` run produces all three
+- `CPACK_PACKAGE_NAME` to the project's name, and the version, vendor, description, maintainer and
+  licence from what was given
+- `CPACK_GENERATOR` for the platform: `TGZ;DEB;RPM` on Linux, `TGZ;DragNDrop` on macOS, `ZIP` on
+  Windows, so one `cpack` run in the build tree produces every package the host can make
+
+**Notes**
+
+- The packages are built from the install tree [`copa_setup_install`](#copa_setup_install) declares,
+  so a file that is not installed is not packaged either.
+- The dependency lists are handed to dpkg and rpm as written, in their own syntax: `libc6 (>= 2.28)`
+  for one, `glibc >= 2.28` for the other.
+- The generator list is fixed before CPack is included, because including it rewrites
+  `CPACK_GENERATOR` with the list it derives on its own.

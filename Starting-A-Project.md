@@ -1,13 +1,17 @@
 `tools/new-project.py` writes a repository copacabana can build, test, document and package:
 
 ```bash
-tools/new-project.py path/to/mylib             \
-     --remote  https://github.com/you/mylib    `# required: where it will live` \
-     --name    mylib                           `# when it differs from the directory` \
-     --brief   "What it does"                  `# one line, and it reaches the pages` \
-     --presets native,cross                    `# default native` \
-     --no-standalone                           `# --standalone is the default`
+tools/new-project.py path/to/mylib --remote https://github.com/you/mylib --brief "What it does"
 ```
+
+| Option | Default | Effect |
+|---|---|---|
+| `--remote <url>` | required | where the repository will live, which also decides which CI is written |
+| `--name <id>` | the directory's name | the project's name, an identifier: lowercase, starting with a letter |
+| `--brief <text>` | none | one line, and it reaches the pages and the README |
+| `--presets <list>` | `native` | groups or names, comma-separated, see [Presets](Presets) |
+| `--no-standalone` | standalone on | leave the single-header target and its publisher out |
+| `--config <file>` | none | every option above, read from a JSON file |
 
 Everything can come from a file instead:
 
@@ -42,3 +46,43 @@ everywhere: lowercase, starting with a letter.
 What it copies is `tools/template`, a working project named sample. A job in this repository scaffolds
 one, configures it and builds what it declares, so the template cannot drift from what copacabana
 expects without saying so.
+
+## What it writes for the CI
+
+On GitHub, `.github/workflows/` holds:
+
+- `ci.yml`, the gate and the matrices: the [hosted pre-commit](Precommit-Workflow) named `Meta Checks`,
+  a job that generates the standalone header and compiles against it, the
+  [sanitizers](Sanitizers-Workflow) and the [coverage](Coverage-Workflow), and then `linux.yml`,
+  `macos.yml` and `windows.yml`, which wait on the first three and drive the presets through the
+  [composite actions](Composite-Actions)
+- `documentation.yml`, calling the [hosted one](Documentation-Workflow) with `coverage: true`
+- `integration.yml`, calling the [hosted one](Integration-Workflow) on a push to `main`
+- `standalone.yml`, calling the [hosted publisher](Standalone-Workflow) on a push to `main`, left out
+  with `--no-standalone`
+
+plus `.github/dependabot.yml`, which keeps every `uses:` SHA and its `# vN` comment maintained, and the
+issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a workflow
+with no preset left goes too, along with the job that called it.
+
+## The first day
+
+The script stops at the tree. What follows is what a new repository still needs, in the order it
+blocks:
+
+1. **Push it**, and open the first pull request rather than pushing to `main`: the matrices only run
+   on pull requests.
+2. **Install the hooks** in your clone, `pre-commit install`. The configure prints a banner until you
+   do, and nothing else installs them; commits made before that will be refused by the CI for
+   formatting.
+3. **Create the `standalone` branch**, once, empty, if you kept the standalone: the publisher commits
+   onto it and does not create it. The command is on the [Standalone](Standalone-Workflow) page.
+4. **Turn on Pages** after the first push to `main`, with `gh-pages` as the source: the documentation
+   workflow deploys there and the branch exists once it has run.
+5. **Write the ruleset** for `main`: require a pull request, and require the checks by their contexts,
+   `Meta Checks / Pre-commit` and the names the matrices declare, `Linux`, `MacOS`, `Windows`. Reread
+   that list whenever a job is renamed; see [Troubleshooting](Troubleshooting).
+6. **Fill in `head.html`** beside the `Doxyfile` and draw the card, so that a link to the pages unfurls
+   into something; see [Cards And Unfurling](Cards-And-Unfurling).
+7. **Pin both sides on the same tag**: the `uses:` SHAs the scaffold wrote, and the `GIT_TAG` of
+   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`.

@@ -9,8 +9,8 @@ after.
 ## What it removed
 
 The headline is the wrong number to quote. Infrastructure across the six went from **16 849 lines to
-2 344**, but 96% of that reduction is Doxyfiles, which were mostly Doxygen's own commented defaults , 
-text nobody read and nobody maintained.
+2 344**, but 96% of that reduction is Doxyfiles, which were mostly Doxygen's own commented defaults, text
+nobody read and nobody maintained.
 
 The number that says something is what each project still *declares*:
 
@@ -28,7 +28,7 @@ A setting is a decision someone can make differently from their neighbour. Each 
 about three hundred; it carries ten, and they are the ten that belong to it, its name, its logo, where
 to read, what to exclude.
 
-The file count follows: **32 infrastructure files down to 18**, and (more useful) **exactly three per
+The file count follows: **32 infrastructure files down to 18**, and, more to the point, **exactly three per
 project**, where the shape used to differ from one to the next.
 
 ## What divergence actually looked like
@@ -62,12 +62,7 @@ warnings naming a file and ignored everything Doxygen says about the configurati
 
 ## What is left
 
-The platform matrices. 904 lines across the six, of which **176 are the matrices themselves**, each
-project's compilers, presets and images, which have to stay, and **658 are scaffolding**, the same job
-declaration and two action calls written six times.
-
-Hosting it runs into a GitHub constraint: a reusable workflow's `inputs` accept only string, number and
-boolean, never an array. A shared `linux.yml` would take its matrix as a JSON string and `fromJSON` it,
-trading six readable YAML matrices for six JSON blobs. Whether that is a gain is not obvious, which is
-why it has not been done. It is tracked as
-[#19](https://github.com/jfalcou/copacabana/issues/19).
+The platform matrices, `linux`, `macos`, `windows` and `nvidia`: 904 lines across the six, most of it
+the same job written six times. Hosting it runs into a GitHub constraint, a reusable workflow taking
+no array as input, and the trade-off is open in
+[#19](https://github.com/jfalcou/copacabana/issues/19), which carries the current state.

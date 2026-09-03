@@ -1,0 +1,60 @@
+Builds the Doxygen site, reports what Doxygen said on a pull request, and deploys the site on a push.
+
+```yaml
+on:
+  push:         { branches: [main] }   # builds and deploys
+  pull_request: { branches: [main] }   # reports what Doxygen said, deploys nothing
+
+permissions:
+  contents: write                      # the deployment writes gh-pages
+
+jobs:
+  documentation:
+    uses: jfalcou/copacabana/.github/workflows/documentation.yml@<sha> # vN
+    with:
+      project: mylib
+      coverage: true                   # ship the coverage report alongside the pages
+```
+
+**Inputs**
+
+| Name | Default | Effect |
+|---|---|---|
+| `project` | required | lowercased project name, drives the CMake options and the `<project>-doxygen` target |
+| `image` | `ghcr.io/jfalcou/compilers:v10` | container the site is built in |
+| `coverage` | `false` | build the coverage report too and ship it under `coverage/` |
+| `min-parsed-files` | `10` | below this many files parsed, the run is treated as not having happened |
+
+**Expects**
+
+- the `<PROJECT>_BUILD_DOCUMENTATION` option and the `<project>-doxygen` target, both of which
+  [`copa_setup_doxygen`](Documentation-And-Tooling#copa_setup_doxygen) gives you
+- with `coverage: true`, the `gcc-coverage` preset and the targets
+  [`copa_setup_coverage`](Sanitizers-And-Coverage#copa_setup_coverage) generates
+- `permissions: contents: write` on the caller, for the deployment
+
+**Produces**
+
+- on a push, the site deployed to `gh-pages` from `build/doc`, with `coverage/index.html` and
+  `coverage/badge.json` beside it when asked for; the badge is a
+  [shields.io endpoint](https://shields.io/badges/endpoint-badge) carrying the line rate and a colour
+  from red to bright green
+- on a pull request, a job named `Doxygen warnings` that fails when Doxygen warned, with one inline
+  annotation per warning where Doxygen said it was, thirty at most, the first fifty lines in the
+  job summary, and the whole log as a `doxygen-log` artifact kept seven days
+
+**Notes**
+
+- Deploying and reporting are two jobs, and a pull request only runs the second: a warning can never
+  cost a deployment, and a deployment never hides a warning.
+- A log that parsed fewer files than `min-parsed-files` fails the job as a run that did not happen.
+  Reporting zero warnings from a Doxygen that read nothing would be a green light nobody earned;
+  raise the floor to what your tree actually holds.
+- Two shapes of warning are read. The first names a file and a line, and is what the annotations
+  are made of. The second is what Doxygen says about the configuration itself, an unknown tag, an
+  unreadable input path, a file it cannot copy, written with nothing in front and sometimes glued to
+  whatever it was printing. Both count.
+- The annotations read `WARN_FORMAT` as `$file:$line: $text`, which is the default. A project
+  overriding it still gets the summary, just not the annotations.
+- Coverage rides along here rather than deploying on its own because both have to reach `gh-pages`
+  in a single deployment, or one wipes the other out.

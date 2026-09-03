@@ -32,8 +32,14 @@ Everything copacabana adds to CMake, in five pages.
 - [`copa_setup_pch`](Documentation-And-Tooling#copa_setup_pch): precompiled header
 - [`copa_setup_precommit_hooks`](Documentation-And-Tooling#copa_setup_precommit_hooks): install the git hooks
 
-None of them is mandatory and none depends on the others being used, except for three orderings. Take
+None of them is mandatory and none depends on the others being used, except for four orderings. Take
 `copa_glob_unit` alone if that is all you want.
+
+What is not listed here is internal. `copacabana/cmake/` defines a dozen more `copa_` functions and
+macros, `copa_check_arguments`, `copa_aggregate_target`, `copa_sanitizer_flags`,
+`copa_find_coverage_tools` and the `copa_doxygen_*` family among them; they are what the ones above
+are made of, they can change without notice, and a trace naming one of them is a trace through a
+function on this page.
 
 ## Shared behaviour
 

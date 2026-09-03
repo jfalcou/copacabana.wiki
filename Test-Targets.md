@@ -104,6 +104,12 @@ copa_make_unit( FILES <file>... [INTERFACE <target>] [TARGET <name>] [EXTENSION 
 | `PROPERTIES` | none | passed to `set_target_properties` on every target generated |
 | `QUIET` | off | silence its `message(STATUS ...)` |
 
+**Creates**
+
+- one executable per entry of `FILES`, named after its path with dots for slashes and `EXTENSION`
+  appended, plus the intermediate targets of every directory on the way
+- a ctest entry per executable, when the aggregate is the project's test target
+
 **Notes**
 
 - This is the layer `copa_glob_unit` calls once it has expanded its glob, and it fills in no defaults of
@@ -137,6 +143,11 @@ copa_make_single_unit( NAME <name> FILES <file>... [INTERFACE <target>] [TARGET 
 | `DEPENDENCIES` | none | targets the executable waits for |
 | `EXTERNALS` | none | extra libraries to link |
 | `PROPERTIES` | none | passed to `set_target_properties` on the target |
+
+**Creates**
+
+- one executable, `<NAME>.<EXTENSION>`, linking every entry of `FILES`, gathered under the aggregate
+- its ctest entry, when the aggregate is the project's test target
 
 **Notes**
 
