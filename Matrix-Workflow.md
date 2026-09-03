@@ -67,11 +67,8 @@ rows:
 
 **Notes**
 
-- `directory` and the quoting of `args` are on `main` and not in v7 yet. A caller needing them before
-  the next tag pins the commit that carries them, `matrix.yml@<sha> # main`, never `@main` itself: a
-  name outside your own organisation fails SonarCloud's `githubactions:S7637`, and a branch would
-  change under the caller's feet. Dependabot will offer to move that pin to the next release, which is
-  the moment to write `# vN` in the comment again.
+- `directory` and the quoting of `args` are on `main` and not in v7 yet. Pin the SHA of the commit
+  carrying them until the next tag.
 
 - A reusable workflow takes no list as input, only strings, numbers and booleans. The matrix cannot be
   passed, so it is read: a first job checks the file out of your repository and hands the rows to the
