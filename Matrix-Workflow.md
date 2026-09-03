@@ -29,6 +29,7 @@ jobs:
 | `build-targets` | the preset's default | space-separated targets handed to `cmake --build` |
 | `test-targets` | every registered test | a `ctest -R` rule |
 | `memcheck` | `false` | run the tests under valgrind as well |
+| `directory` | the repository root | where the presets are, for a project whose `CMakePresets.json` sits deeper |
 
 And a row:
 
@@ -39,7 +40,7 @@ And a row:
 | `image` | the file's | its own image tag |
 | `setup` | none | a script sourced before anything else, `/opt/intel/oneapi/setvars.sh` |
 | `wrapper` | none | a wrapper cmake runs through, `emcmake` |
-| `args` | none | extra configure arguments, appended after the preset |
+| `args` | none | extra configure arguments, appended after the preset; quotes are honoured, so `-G "Visual Studio 17 2022"` reaches cmake as one argument |
 | `test` | `true` | `false` builds and stops, for executables made for another machine |
 | `memcheck` | the file's | `false` keeps this row out of valgrind |
 
@@ -65,6 +66,12 @@ rows:
 - a first job, `Read <file>`, of a few seconds, which is what turns the file into the matrix
 
 **Notes**
+
+- `directory` and the quoting of `args` are on `main` and not in v7 yet. A caller needing them before
+  the next tag pins the commit that carries them, `matrix.yml@<sha> # main`, never `@main` itself: a
+  name outside your own organisation fails SonarCloud's `githubactions:S7637`, and a branch would
+  change under the caller's feet. Dependabot will offer to move that pin to the next release, which is
+  the moment to write `# vN` in the comment again.
 
 - A reusable workflow takes no list as input, only strings, numbers and booleans. The matrix cannot be
   passed, so it is read: a first job checks the file out of your repository and hands the rows to the
