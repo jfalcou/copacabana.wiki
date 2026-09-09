@@ -16,7 +16,7 @@ jobs:
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container both jobs run in |
 | `build-targets` | the preset's default | space-separated targets handed to `cmake --build` |
 | `test-targets` | every registered test | a `ctest -R` rule selecting what to run |
-| `timeout` | `60` | minutes a job may take, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
 
 **Expects**
 

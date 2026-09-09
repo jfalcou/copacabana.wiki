@@ -16,7 +16,7 @@ jobs:
 | `project` | required | lowercased project name, drives the report target and the header path |
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container the run happens in |
 | `build-targets` | the preset's default | space-separated targets handed to `cmake --build` |
-| `timeout` | `60` | minutes a job may take, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
 
 **Expects**
 

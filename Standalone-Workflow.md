@@ -21,7 +21,7 @@ jobs:
 |---|---|---|
 | `project` | required | lowercased project name, drives the CMake options and names the header |
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container the header is generated in |
-| `timeout` | `60` | minutes a job may take, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
 
 **Expects**
 
