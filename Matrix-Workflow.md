@@ -67,9 +67,6 @@ rows:
 
 **Notes**
 
-- `directory` and the `$GITHUB_WORKSPACE` expansion in `args` are on `main` and not in v7 yet. Pin the
-  SHA of the commit carrying them until the next tag.
-
 - A reusable workflow takes no list as input, only strings, numbers and booleans. The matrix cannot be
   passed, so it is read: a first job checks the file out of your repository and hands the rows to the
   matrix job as outputs. That is why the rows keep the shape they always had, comments included,
