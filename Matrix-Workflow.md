@@ -30,6 +30,8 @@ jobs:
 | `test-targets` | every registered test | a `ctest -R` rule |
 | `memcheck` | `false` | run the tests under valgrind as well |
 | `directory` | the repository root | where the presets are, for a project whose `CMakePresets.json` sits deeper |
+| `test-timeout` | `600` | seconds one test may take |
+| `timeout` | `60` | minutes a job may take |
 
 And a row:
 
