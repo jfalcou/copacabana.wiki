@@ -24,6 +24,7 @@ jobs:
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container the site is built in |
 | `coverage` | `false` | build the coverage report too and ship it under `coverage/` |
 | `min-parsed-files` | `10` | below this many files parsed, the run is treated as not having happened |
+| `timeout` | `60` | minutes a job may take, on `main` and not in v8 yet |
 
 **Expects**
 

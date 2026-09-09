@@ -24,6 +24,7 @@ jobs:
 | `preset` | `clang-compile-cost` | the configure and build preset, the one that turns the measurement on |
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container the measurement runs in |
 | `jobs` | `2` | parallel compilations |
+| `timeout` | `60` | minutes a job may take, on `main` and not in v8 yet |
 
 **Expects**
 
