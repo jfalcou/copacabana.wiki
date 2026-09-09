@@ -130,3 +130,5 @@ copa_setup_precommit_hooks( [QUIET] )
   so it is safe to call unconditionally: a consumer building your library from a tarball is not asked
   to install anything.
 - Absent the hooks, it prints how to get them once per configure. That banner is what `QUIET` turns off.
+- The banner is also skipped when `CI` is set in the environment, which a GitHub runner always does: nobody
+  reads it there and the next job starts from a clean machine. That guard is on `main` and not in v8 yet.
