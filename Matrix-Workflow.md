@@ -74,6 +74,8 @@ rows:
 - The steps are those of the [composite actions](Composite-Actions), inlined. A reusable workflow
   resolves a relative `uses:` in the caller's tree, and pinning its own repository from inside would
   name a release.
+- `runs-on` takes a list of labels as well as one, on `main` and not in v8 yet: it went out to the job
+  as a Python repr until then, a label no runner carries, and the jobs sat queued with nothing said.
 - Renaming a row renames its context. Reread the ruleset when you do; see
   [Troubleshooting](Troubleshooting).
 - `args` is where a row that differs from its preset by a flag says so, `-DCMAKE_CXX_FLAGS=-stdlib=libc++`,
