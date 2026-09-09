@@ -13,7 +13,7 @@ and what it leaves behind.
 | `compile-cost.yml` | measures what every unit costs to compile, and the delta against `main` | [Compile Cost](Compile-Cost-Workflow) |
 | `matrix.yml` | runs a platform matrix, the rows staying in a file of yours | [Matrix](Matrix-Workflow) |
 
-## What they share
+## Common inputs
 
 **`project` is lowercased**, always. CMake options are derived from it in upper case, `MYLIB_BUILD_TEST`,
 and targets and paths in lower, `mylib-doxygen`, `build/mylib.hpp`.
@@ -56,7 +56,7 @@ That pin is one of two. The other is the `GIT_TAG` of `CPMAddPackage(NAME COPACA
 a workflow written for one release calling CMake functions of another is how they drift apart
 unnoticed.
 
-## The matrices stay with you
+## Place of the matrices
 
 The platform matrices name your compilers, presets and images, and they stay in your repository,
 as files under `.github/matrices/` that [`matrix.yml`](Matrix-Workflow) reads. A project keeping its
