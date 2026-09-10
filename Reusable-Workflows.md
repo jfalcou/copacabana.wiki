@@ -43,18 +43,18 @@ to put on the calling job.
 uses: jfalcou/copacabana/.github/workflows/coverage.yml@468da45ac73a026a4bca4510840ebe635aa66c2c # v6
 ```
 
-`vN` in every example on these pages stands for the tag you pin; as of this writing it is `v7`, the
-first to carry `compile-cost.yml` and `matrix.yml`.
-
-SonarCloud's `githubactions:S7637` fails the quality gate on a `uses:` pinned to a tag from outside a
-trusted organisation, and any external repository is outside. Add a `.github/dependabot.yml` for
-the `github-actions` ecosystem so the SHA and its comment get maintained; pinning by SHA then costs
-no more than pinning by tag.
+`vN` in every example on these pages stands for the reference you pin. The scaffolder writes `main`,
+which is what lets a change here be tried by the projects it serves before it is released; a project
+that wants a fixed ground replaces it with a tag, and the shape of the line is the same either way.
 
 That pin is one of two. The other is the `GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` in your
-`cmake/dependencies.cmake`, which no Dependabot ecosystem knows about. Keep the two on the same tag:
-a workflow written for one release calling CMake functions of another is how they drift apart
-unnoticed.
+`cmake/dependencies.cmake`. Keep the two on the same reference: a workflow written for one release
+calling CMake functions of another is how they drift apart unnoticed.
+
+Pinning by SHA rather than by tag has its own reason: SonarCloud's `githubactions:S7637` fails the
+quality gate on a `uses:` pinned to a tag from outside a trusted organisation, and any external
+repository is outside. A `.github/dependabot.yml` for the `github-actions` ecosystem then maintains
+the SHA and the comment beside it.
 
 ## Place of the matrices
 

@@ -47,7 +47,7 @@ What it copies is `tools/template`, a working project named sample. A job in thi
 one, configures it and builds what it declares, so the template cannot drift from what copacabana
 expects without saying so.
 
-## What it writes for the CI
+## Files it writes for the CI
 
 On GitHub, `.github/workflows/` holds:
 
@@ -65,7 +65,7 @@ plus `.github/dependabot.yml`, which keeps every `uses:` SHA and its `# vN` comm
 issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a matrix
 file with no row left goes too, along with the job that read it.
 
-## The first day
+## First day
 
 The script stops at the tree. What follows is what a new repository still needs, in the order it
 blocks:
@@ -84,5 +84,6 @@ blocks:
    that list whenever a job is renamed; see [Troubleshooting](Troubleshooting).
 6. **Fill in `head.html`** beside the `Doxyfile` and draw the card, so that a link to the pages unfurls
    into something; see [Cards And Unfurling](Cards-And-Unfurling).
-7. **Pin both sides on the same tag**: the `uses:` SHAs the scaffold wrote, and the `GIT_TAG` of
-   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`.
+7. **Keep both pins on the same reference**: the `uses:` the scaffold wrote, and the `GIT_TAG` of
+   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`. The scaffold leaves them on
+   `main`; move both to a tag the day you want a fixed ground.

@@ -21,9 +21,9 @@ requires.
 ## CMake behaving differently from the CI
 
 Two pins, and only one is maintained. The `uses:` in the workflows is a SHA Dependabot rewrites; the
-`GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` is moved by nothing. When they name different tags, the
-workflows call CMake functions of another release. Keep both on the same tag, and recheck by hand at
-every retag.
+`GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` is moved by nothing. When they name different
+references, the workflows call CMake functions of another release. Keep both on the same one, and
+recheck by hand whenever either moves.
 
 ## `pip: not found`, `python3: No module named pip`
 
