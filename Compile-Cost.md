@@ -29,13 +29,17 @@ copa_setup_compile_cost( <target> [PREFIX <name>] [DEPENDS <target>] [BASELINE <
 
 **Sets**
 
-- `-fproc-stat-report=<build>/compile-cost/<prefix>-compile-cost.csv` as an `INTERFACE` compile option
+- `-fproc-stat-report=<build>/compile-cost/<prefix>-compile-cost.csv` as an `INTERFACE` compile
+  option, and the same as an `INTERFACE` link option
 
 **Notes**
 
 - clang appends one line per compiler process, with the wall time, the CPU time and the peak resident
   memory of that process. Being per process, the figures do not move with `-j`, and writing them costs
   nothing measurable.
+- The same flag on the link line records the linker too, under its own name in the first column, so a
+  line whose program is not the compiler measures an executable rather than a unit. The report keeps
+  the two apart: an executable is in neither the unit count nor the totals, and has its own table.
 - The measurement rebuilds what it measures. clang appends, so a line left by an earlier build would
   be added to rather than replaced, and a unit the build found up to date writes no line at all. The
   rebuild takes its parallelism from `CMAKE_BUILD_PARALLEL_LEVEL`, as any `cmake --build` does.
