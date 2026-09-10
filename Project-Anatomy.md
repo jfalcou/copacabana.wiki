@@ -5,7 +5,7 @@ That example wears two hats: it is a project to copy from, and it is how Copacab
 `copa_expect` calls in it belong to the second, they assert what Copacabana left behind, and come from
 `test/assertions.cmake` rather than from anything a consumer includes. Leave them out.
 
-## The test targets
+## Test targets
 
 `copa_glob_unit` walks a pattern and makes one executable per source, named after its path with the
 separators turned into dots. Every directory on the way gets a target of its own, so any level of the
@@ -36,7 +36,7 @@ A second `copa_glob_unit` with its own `TARGET` gives that group a parent of its
 above, while still hanging under the aggregate. `copa_glob_failure_unit` adds sources that must *not*
 compile, and whose expected diagnostic is written in the source itself.
 
-## The install tree
+## Install tree
 
 `copa_setup_install` produces this, and nothing else has to be written:
 
@@ -69,7 +69,7 @@ find_package(example 1.2 REQUIRED)
 target_link_libraries(use PRIVATE example::example)
 ```
 
-## The documentation
+## Documentation
 
 `copa_setup_doxygen` adds a `<project>-doxygen` target (the name the shared workflow expects) and
 writes into its output directory a `color.css` derived from the colour triplet, a `godbolt-config.js`
@@ -79,9 +79,31 @@ project gives it reach the page.
 Your `doc/Doxyfile` keeps what belongs to the project and includes the shared fragment for the rest.
 Ten lines is a normal size for it.
 
-## The packages
+## Packages
 
 `copa_setup_cpack` declares `.tar.gz`, `.deb` and `.rpm` generators, so `cpack` produces all three from
 the install tree above. `copa_setup_standalone` is a different thing: it flattens the library into a
 single header, resolving the internal includes, for a project that wants to be dropped into a tree
 rather than installed.
+
+## Dependencies and options
+
+`cmake/dependencies.cmake` runs before the project can declare a single option: `copa_add_option`
+arrives with copacabana, which that same file is fetching. A package wanted only under an option is
+therefore declared there and fetched later, where the option exists:
+
+```cmake
+## cmake/dependencies.cmake, where every version is written
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG v8)
+CPMDeclarePackage(TTS NAME TTS GITHUB_REPOSITORY jfalcou/tts GIT_TAG main
+                      OPTIONS "TTS_BUILD_TEST OFF" "TTS_QUIET ON")
+
+## CMakeLists.txt, after copa_add_option
+if(MYLIB_BUILD_TEST)
+  CPMGetPackage(TTS)
+endif()
+```
+
+`CPMDeclarePackage` records the arguments and fetches nothing, so the versions stay in one file while
+the fetch moves to where the answer is known. Guarding the `CPMAddPackage` itself in
+`dependencies.cmake` is what to avoid: see [Troubleshooting](Troubleshooting).

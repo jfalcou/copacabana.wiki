@@ -88,3 +88,11 @@ still to write, and renders its name instead. What the button loads and compiles
 `GODBOLT_LIBRARIES` and `GODBOLT_OPTIONS`, declared in the `copa_setup_doxygen` call. A Doxyfile or an
 HTML header copied from a neighbour carries that neighbour's libraries, its `PREDEFINED` guard, and
 its typos: `-DNEDBUG` defines nothing, and nothing says so.
+
+## First configure of a fresh clone missing a dependency
+
+A `CPMAddPackage` guarded on a project option inside `cmake/dependencies.cmake` never runs on a cold
+tree: that file is read before `copa_add_option` declares anything, so the option is undefined and the
+guard is false. The second configure reads the cache and succeeds, and a preset hides it for good, its
+`cacheVariables` landing before the `CMakeLists.txt` is read. Declare the package there and fetch it
+after the options with `CPMGetPackage`; see [Project Anatomy](Project-Anatomy).
