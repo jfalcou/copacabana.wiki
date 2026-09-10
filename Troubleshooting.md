@@ -66,3 +66,25 @@ that removes a job has to remove its name from every `needs:` list too.
 
 `copa_project_version` was not told `REPOSITORY`. Without it no corner is drawn: copacabana knows the
 project's name, not who owns it.
+
+## Silently ignored Doxygen commands
+
+A command Doxygen does not know is a warning, never an error, and the page renders without it:
+`@agmtogroup` for `@addtogroup` produced headers with no group for months. What makes them visible is
+the count `documentation.yml` reports on every pull request, and it only means something when the
+whole log is read: the warnings about the configuration itself carry no file name, so a job matching
+only `file:line:` shapes reports zero and proves nothing.
+
+## Half a comment missing from the page
+
+An unclosed backtick or `@code` block swallows the rest of its own comment, and a group declared
+inside itself takes its contents with it. Both render as a shorter page rather than as a failure, and
+both are in the warning count above.
+
+## Godbolt button pointing at the wrong thing
+
+`@godbolt{file}` asks Doxygen for a file that has to exist; `@godbolt_todo{file}` is for the example
+still to write, and renders its name instead. What the button loads and compiles with comes from
+`GODBOLT_LIBRARIES` and `GODBOLT_OPTIONS`, declared in the `copa_setup_doxygen` call. A Doxyfile or an
+HTML header copied from a neighbour carries that neighbour's libraries, its `PREDEFINED` guard, and
+its typos: `-DNEDBUG` defines nothing, and nothing says so.

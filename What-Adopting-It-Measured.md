@@ -6,7 +6,7 @@ Six libraries moved onto this repository between v4 and v6:
 What follows is measured, not estimated: the numbers come from the repositories themselves, before and
 after.
 
-## What it removed
+## Infrastructure removed
 
 The headline is the wrong number to quote. Infrastructure across the six went from **16 849 lines to
 2 344**, but 96% of that reduction is Doxyfiles, which were mostly Doxygen's own commented defaults, text
@@ -31,7 +31,7 @@ to read, what to exclude.
 The file count follows: **32 infrastructure files down to 18**, and, more to the point, **exactly three per
 project**, where the shape used to differ from one to the next.
 
-## What divergence actually looked like
+## Shape of the divergence
 
 Colour is the case worth telling. Each project carried six hand-written `hsl()` values in a `color.css`
 and three `HTML_COLORSTYLE_*` in its Doxyfile: nine numbers that could disagree.
@@ -44,23 +44,21 @@ noticed.
 Three numbers in one place now, six CSS variables derived from them. The disagreement is not fixed; it
 is unrepresentable.
 
-## What adopting it turned up
+## Defects it turned up
 
-Migration is a reading pass over things nobody had read in a while. None of these were regressions: all
-had been in production for months, under a warning count that was switched off, or that read only the
-warnings naming a file and ignored everything Doxygen says about the configuration itself.
+Migration is a reading pass over things nobody had read in a while. **120 defects across the six**,
+none of them a regression: all had been in production for months, under a warning count that was
+switched off, or that read only the warnings naming a file and ignored everything Doxygen says about
+the configuration itself. Ninety-one were `@godbolt` directives naming an example nobody ever wrote;
+the rest were misspelled commands, comments left unclosed, and Doxyfile settings inherited from a
+neighbour along with its typos.
 
-| | what it was | what settles it |
-|---|---|---|
-| 16 | `@addtogroup` commands turned into `@agmtogroup`, `@subtogroup` and their like, each header made from a copy of another with the function name replaced everywhere | `documentation.yml`, which reports what Doxygen said on every pull request |
-| 4 | unclosed backticks and `@code` blocks swallowing the rest of their own comment | the same |
-| 1 | Doxygen group declared inside itself | the same |
-| 91 | `@godbolt` directives naming an example file nobody ever wrote | `@godbolt_todo`, which renders the name of the missing file rather than asking Doxygen for it |
-| 4 | doc blocks behind a `PREDEFINED` guard belonging to another project, in a Doxyfile copied and never adapted | the shared fragment, which derives the guard from the project's own name |
-| 1 | Godbolt button sending every example to another library's dependencies | `GODBOLT_LIBRARIES`, declared in CMake rather than buried in a copied HTML header |
-| 3 | projects passing `-DNEDBUG` to Compiler Explorer, a typo for `NDEBUG` that defines nothing | `GODBOLT_OPTIONS`, same reason: one place to read rather than six |
+None of them needed a fix so much as a place they could not hide in. What each one runs into now is in
+[Troubleshooting](Troubleshooting): the warning count `documentation.yml` reports on every pull
+request, and the Godbolt libraries and options declared in the `copa_setup_doxygen` call rather than
+buried in a copied HTML header.
 
-## What was left, and how it went
+## Platform matrices
 
 The platform matrices, `linux`, `macos`, `windows` and `nvidia`: 904 lines across the six, most of it
 the same job written six times. Hosting them ran into a GitHub constraint, a reusable workflow taking
