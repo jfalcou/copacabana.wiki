@@ -62,7 +62,8 @@ copa_setup_coverage( <target> [PREFIX <name>] [FILTER <path>] [DEPENDS <target>]
 
 **Sets**
 
-- `--coverage` as `INTERFACE` compile and link options, and `-fprofile-abs-path` as well under GCC
+- `--coverage` as `INTERFACE` compile and link options, `-fprofile-update=atomic` as an `INTERFACE`
+  compile option, and `-fprofile-abs-path` as well under GCC
 
 **Requires**
 
@@ -79,6 +80,9 @@ copa_setup_coverage( <target> [PREFIX <name>] [FILTER <path>] [DEPENDS <target>]
 - `-fprofile-abs-path` is not an optimisation. Without it GCC stores the notes' paths relative to the
   object file, gcov resolves none of the library headers, and for a header-only library that is the
   entire report.
+- `-fprofile-update=atomic` makes every increment of a counter atomic. Without it, the threads of a test
+  race on the counters, gcov reports negative hits ([GCC bug 68080](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=68080)),
+  and gcovr stops on the first one.
 - The report covers the library rather than the tests exercising it, which is what `FILTER` selects.
   Its search path stays on this build tree, because `--root` alone lets gcovr wander into a sibling
   build made by another compiler, whose notes the local gcov refuses to read.
