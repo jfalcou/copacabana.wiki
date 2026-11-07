@@ -17,6 +17,8 @@ jobs:
 | `image` | `ghcr.io/jfalcou/compilers:v10` | container the run happens in |
 | `build-targets` | the preset's default | space-separated targets handed to `cmake --build` |
 | `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
+| `runs-on` | `ubuntu-latest` | the runner label, or a JSON list of labels, on `main` and not in v8 yet |
+| `parallel` | `2` | compilations the build runs at once, on `main` and not in v8 yet |
 
 **Expects**
 
