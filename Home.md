@@ -12,6 +12,7 @@ The CMake and CI infrastructure a C++ library needs, written once.
   - [Documentation](Documentation-Workflow), [Integration](Integration-Workflow), [Standalone](Standalone-Workflow)
   - [Sanitizers](Sanitizers-Workflow), [Coverage](Coverage-Workflow), [Pre-commit](Precommit-Workflow), [Compile Cost](Compile-Cost-Workflow), [Matrix](Matrix-Workflow)
 - [Composite Actions](Composite-Actions): `config` and `test`, for the matrices a project keeps
+  - [CI Cycle](CI-Cycle-Action): the wall time of the CI cycle of a commit, on its pull request
 - [Presets](Presets): the names the workflows expect, and what each has to turn on
 - [The Doxyfile](The-Doxyfile): the ten lines a project keeps, and what the shared fragment decides
 - [Cards And Unfurling](Cards-And-Unfurling): what a link to the pages turns into, and the image behind it

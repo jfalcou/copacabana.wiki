@@ -17,6 +17,7 @@
   - [Compile Cost](Compile-Cost-Workflow)
   - [Matrix](Matrix-Workflow)
 - [Composite Actions](Composite-Actions)
+  - [CI Cycle](CI-Cycle-Action)
 - [Presets](Presets)
 - [The Doxyfile](The-Doxyfile)
 - [Cards And Unfurling](Cards-And-Unfurling)

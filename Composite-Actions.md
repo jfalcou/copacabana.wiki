@@ -43,3 +43,6 @@ same; `gcc` and `clang` alone run on a bare `ubuntu-latest`.
 The [reusable workflows](Reusable-Workflows) do not use these, and inline their steps instead: a
 `uses: ./...` reference resolves inside the checked-out tree, which belongs to the calling project
 rather than to Copacabana.
+
+[`ci-cycle`](CI-Cycle-Action) is the third action, which reports the CI cycle of a commit on its pull
+request.
