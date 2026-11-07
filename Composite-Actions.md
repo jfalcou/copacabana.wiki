@@ -1,6 +1,6 @@
 For a matrix workflow you keep yourself, two actions wrap the preset dance. The hosted
-[`matrix.yml`](Matrix-Workflow) does the same from a file of rows, and is the shorter way; these are
-for a job it does not cover.
+[`matrix.yml`](Matrix-Workflow) does the same from a file of rows, and is the shorter way. These two
+are for a job it does not cover.
 
 ```yaml
 - uses: jfalcou/copacabana/.github/actions/config@<sha> # vN
@@ -38,7 +38,7 @@ scaffolded template put the image in the matrix row, so a line can ask for a dif
 
 That image is the one the [reusable workflows](Reusable-Workflows#what-they-share) default to, and
 what it carries is listed there. A preset naming a cross toolchain needs it, or something carrying the
-same; `gcc` and `clang` alone run on a bare `ubuntu-latest`.
+same. `gcc` and `clang` alone run on a bare `ubuntu-latest`.
 
 The [reusable workflows](Reusable-Workflows) do not use these, and inline their steps instead: a
 `uses: ./...` reference resolves inside the checked-out tree, which belongs to the calling project
