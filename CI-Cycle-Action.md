@@ -1,7 +1,5 @@
 Reports the CI cycle of a commit on its pull request, once every unit workflow of the commit has ended.
 
-This action is on `main` and not in v8 yet.
-
 ```yaml
 name: CI Cycle
 on:

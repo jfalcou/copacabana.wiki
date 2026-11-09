@@ -31,7 +31,7 @@ jobs:
 | `memcheck` | `false` | run the tests under valgrind as well |
 | `directory` | the repository root | where the presets are, for a project whose `CMakePresets.json` sits deeper |
 | `test-timeout` | `600` | seconds one test may take |
-| `timeout` | `120` | minutes a job may take, 60 in v8 |
+| `timeout` | `120` | minutes a job may take, 60 before v9 |
 
 And a row:
 
@@ -50,10 +50,10 @@ And a row:
 runs-on: ubuntu-latest
 memcheck: true
 rows:
-  - { name: "gcc"   , preset: "gcc"   , image: "v10" }
-  - { name: "clang" , preset: "clang" , image: "v10" }
+  - { name: "gcc"   , preset: "gcc"   , image: "v11" }
+  - { name: "clang" , preset: "clang" , image: "v11" }
   - { name: "icpx"  , preset: "icpx"  , image: "sycl-v1", setup: "/opt/intel/oneapi/setvars.sh", memcheck: false }
-  - { name: "wasm"  , preset: "wasm"  , image: "v10"    , wrapper: "emcmake" }
+  - { name: "wasm"  , preset: "wasm"  , image: "v11"    , wrapper: "emcmake" }
 ```
 
 **Expects**
@@ -76,7 +76,7 @@ rows:
 - The steps are those of the [composite actions](Composite-Actions), inlined. A reusable workflow
   resolves a relative `uses:` in the caller's tree, and pinning its own repository from inside would
   name a release.
-- `runs-on` takes a list of labels as well as one, on `main` and not in v8 yet: it went out to the job
+- `runs-on` takes a list of labels as well as one: before v9, it went out to the job
   as a Python repr until then, a label no runner carries, and the jobs sat queued with nothing said.
 - Renaming a row renames its context. Reread the ruleset when you do; see
   [Troubleshooting](Troubleshooting).

@@ -131,4 +131,4 @@ copa_setup_precommit_hooks( [QUIET] )
   to install anything.
 - Absent the hooks, it prints how to get them once per configure. That banner is what `QUIET` turns off.
 - The banner is also skipped when `CI` is set in the environment, which a GitHub runner always does: nobody
-  reads it there and the next job starts from a clean machine. That guard is on `main` and not in v8 yet.
+  reads it there and the next job starts from a clean machine. That guard came in v9.

@@ -18,11 +18,12 @@ and what it leaves behind.
 **`project` is lowercased**, always. CMake options are derived from it in upper case, `MYLIB_BUILD_TEST`,
 and targets and paths in lower, `mylib-doxygen`, `build/mylib.hpp`.
 
-**`image`** is a full container reference, defaulting to `ghcr.io/jfalcou/compilers:v10` from
-[jfalcou/compilers](https://github.com/jfalcou/compilers), which carries:
+**`image`** is a full container reference, required since v9, such as `ghcr.io/jfalcou/compilers:v11`
+from [jfalcou/compilers](https://github.com/jfalcou/compilers), which carries:
 
-- GCC 14, Clang 19 and 20
-- cross toolchains for aarch64, armhf, powerpc64le and riscv64, with QEMU to run what they build
+- GCC 16, Clang 22
+- cross toolchains for aarch64, armhf, powerpc64, powerpc64le and riscv64, with QEMU to run what
+  they build
 - Emscripten, for WebAssembly
 - CMake, Ninja, Doxygen and `gcovr`
 

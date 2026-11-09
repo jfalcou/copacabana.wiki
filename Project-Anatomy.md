@@ -94,7 +94,7 @@ therefore declared there and fetched later, where the option exists:
 
 ```cmake
 ## cmake/dependencies.cmake, where every version is written
-CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG v8)
+CPMAddPackage(NAME COPACABANA GITHUB_REPOSITORY jfalcou/copacabana GIT_TAG v9.0.0)
 CPMDeclarePackage(TTS NAME TTS GITHUB_REPOSITORY jfalcou/tts GIT_TAG main
                       OPTIONS "TTS_BUILD_TEST OFF" "TTS_QUIET ON")
 

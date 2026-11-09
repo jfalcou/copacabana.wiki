@@ -14,11 +14,11 @@ jobs:
 | Name | Default | Effect |
 |---|---|---|
 | `project` | required | lowercased project name, drives the report target and the header path |
-| `image` | `ghcr.io/jfalcou/compilers:v10` | container the run happens in |
+| `image` | required | container the run happens in |
 | `build-targets` | the preset's default | space-separated targets handed to `cmake --build` |
-| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
-| `runs-on` | `ubuntu-latest` | the runner label, or a JSON list of labels, on `main` and not in v8 yet |
-| `parallel` | `2` | compilations the build runs at once, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take |
+| `runs-on` | `ubuntu-latest` | the runner label, or a JSON list of labels |
+| `parallel` | `2` | compilations the build runs at once |
 
 **Expects**
 

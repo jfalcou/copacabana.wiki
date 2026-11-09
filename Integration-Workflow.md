@@ -14,10 +14,10 @@ jobs:
 | Name | Default | Effect |
 |---|---|---|
 | `project` | required | lowercased project name, drives the CMake options |
-| `image` | `ghcr.io/jfalcou/compilers:v10` | container the three jobs run in |
+| `image` | required | container the three jobs run in |
 | `cxx-compiler` | CMake's choice | `CMAKE_CXX_COMPILER` for every configure |
 | `cxx-flags` | none | `CMAKE_CXX_FLAGS` handed to every configure |
-| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take |
 
 **Expects**
 

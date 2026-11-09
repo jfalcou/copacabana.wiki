@@ -13,7 +13,7 @@ jobs:
 |---|---|---|
 | `python-version` | `3.x` | the Python the hooks run under |
 | `pre-commit-version` | `4.6.2` | the `pre-commit` release installed, pinned rather than floating |
-| `timeout` | `120` | minutes a job may take, on `main` and not in v8 yet |
+| `timeout` | `120` | minutes a job may take |
 
 **Expects**
 

@@ -32,12 +32,12 @@ scaffolded template put the image in the matrix row, so a line can ask for a dif
     strategy:
       matrix:
         compiler:
-          - { name: "gcc"      , preset: "gcc"         , image: "v10" }
-          - { name: "aarch64"  , preset: "gcc-aarch64" , image: "v10" }
+          - { name: "gcc"      , preset: "gcc"         , image: "v11" }
+          - { name: "aarch64"  , preset: "gcc-aarch64" , image: "v11" }
 ```
 
-That image is the one the [reusable workflows](Reusable-Workflows#what-they-share) default to, and
-what it carries is listed there. A preset naming a cross toolchain needs it, or something carrying the
+That image is the one the [reusable workflows](Reusable-Workflows#what-they-share) name as an example,
+and what it carries is listed there. A preset naming a cross toolchain needs it, or something carrying the
 same. `gcc` and `clang` alone run on a bare `ubuntu-latest`.
 
 The [reusable workflows](Reusable-Workflows) do not use these, and inline their steps instead: a
