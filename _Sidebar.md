@@ -18,6 +18,7 @@
   - [Matrix](Matrix-Workflow)
 - [Composite Actions](Composite-Actions)
   - [CI Cycle](CI-Cycle-Action)
+  - [Image](Image-Action)
 - [Presets](Presets)
 - [The Doxyfile](The-Doxyfile)
 - [Cards And Unfurling](Cards-And-Unfurling)
