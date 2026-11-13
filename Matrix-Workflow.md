@@ -31,6 +31,7 @@ jobs:
 | `memcheck` | `false` | run the tests under valgrind as well |
 | `directory` | the repository root | where the presets are, for a project whose `CMakePresets.json` sits deeper |
 | `test-timeout` | `600` | seconds one test may take |
+| `parallel` | `2` | jobs that `cmake --build` and `ctest` run at once, on `main` only |
 | `timeout` | `120` | minutes a job may take, 60 before v9 |
 
 And a row:
