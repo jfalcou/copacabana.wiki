@@ -26,6 +26,7 @@ Everything copacabana adds to CMake, in five pages.
 
 - [`copa_setup_compile_cost`](Compile-Cost#copa_setup_compile_cost): peak memory and CPU time of every unit, with a delta
 - [`copa_setup_time_trace`](Compile-Cost#copa_setup_time_trace): where that cost goes, by template and function
+- [`copa_setup_heavy_pool`](Compile-Cost#copa_setup_heavy_pool): the heaviest units held in a Ninja pool, on `main` only
 
 **[Documentation and tooling](Documentation-And-Tooling).**
 

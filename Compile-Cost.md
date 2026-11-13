@@ -98,3 +98,35 @@ copa_setup_time_trace( <target> [PREFIX <name>] [DEPENDS <target>] [SCAN <dir>] 
 - The cleanup is a step of the target rather than a target of its own: nothing orders a custom
   target before the build of another one, and a tree where half the traces are left from an earlier
   build aggregates two states with nothing saying so.
+
+## `copa_setup_heavy_pool`
+
+Puts the heaviest units of a measurement in a Ninja pool, so a build compiles no more of them at once
+than the pool allows. On `main` only.
+
+```cmake
+copa_setup_heavy_pool( LIST <file> [POOL <name>] )
+```
+
+**Parameters**
+
+| Name | Default | Effect |
+|---|---|---|
+| `LIST` | required | the targets to hold back, one per line, `#` opening a comment |
+| `POOL` | `heavy` | name of the Ninja pool |
+
+**Sets**
+
+- `<PROJECT>_HEAVY_POOL`, a cache variable, `0` by default: the depth of the pool, `0` declaring none
+- the `JOB_POOLS` global property, and `JOB_POOL_COMPILE` on each target of the list
+
+**Notes**
+
+- `compile_cost.py`, from the assets, writes the list from a measurement of `copa_setup_compile_cost`:
+  `compile_cost.py <csv> --heavy cmake/heavy-units.txt`, every target with a unit peaking at 1.5 GiB
+  or more, a threshold `--heavy-gib` changes.
+- A depth belongs to a machine: a job sets it, `-D<PROJECT>_HEAVY_POOL=3` on a runner whose memory
+  holds three of those units at once.
+- The call can sit anywhere in the project: the pool reaches the targets at the end of its directory,
+  once the test directory has declared them. A listed target the configure never declares is skipped.
+- A generator other than Ninja ignores job pools.
