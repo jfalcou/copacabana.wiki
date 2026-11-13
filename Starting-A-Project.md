@@ -57,7 +57,9 @@ On GitHub, `.github/workflows/` holds:
   the [hosted matrix](Matrix-Workflow), which wait on the first three and read
   `.github/matrices/linux.yml`, `macos.yml` and `windows.yml`, the rows of each platform
 - `documentation.yml`, calling the [hosted one](Documentation-Workflow) with `coverage: true`
-- `integration.yml`, calling the [hosted one](Integration-Workflow) on a push to `main`
+- `integration.yml`, calling the [hosted one](Integration-Workflow) on a push to `main`, and, from
+  `main`, the job [`external-dependencies`](Project-Anatomy#dependencies-from-the-environment), which
+  configures with the dependencies taken from the environment
 - `standalone.yml`, calling the [hosted publisher](Standalone-Workflow) on a push to `main`, left out
   with `--no-standalone`
 

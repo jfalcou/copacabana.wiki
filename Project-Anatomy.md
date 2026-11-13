@@ -107,3 +107,61 @@ endif()
 `CPMDeclarePackage` records the arguments and fetches nothing, so the versions stay in one file while
 the fetch moves to where the answer is known. Guarding the `CPMAddPackage` itself in
 `dependencies.cmake` is what to avoid: see [Troubleshooting](Troubleshooting).
+
+## Dependencies from the environment
+
+The template of `main` declares `<PROJECT>_EXTERNAL_DEPENDENCIES`, `OFF` by default, for a package
+manager that provides the dependencies itself. A vcpkg port, which builds without the network, is one.
+
+With the switch set:
+
+- `cmake/dependencies.cmake` requires `COPACABANA_SOURCE_DIR`, the root of a copacabana checkout, and
+  returns before CPM, so no `_deps` directory appears in the build tree.
+- The macro `<project>_get_package` calls `find_package(<name> CONFIG REQUIRED)` in place of
+  `CPMGetPackage`, for a package fetched after the options. The variables that CPM and `find_package`
+  set reach the caller through a macro, where a function would keep them.
+- A package needed under every option, fetched by `CPMAddPackage` in `dependencies.cmake`, takes its
+  own `find_package` before the `return()`.
+
+A project scaffolded as `mylib` holds:
+
+```cmake
+## cmake/dependencies.cmake, before CPM
+option(MYLIB_EXTERNAL_DEPENDENCIES "Take dependencies from the environment instead of fetching them" OFF)
+
+macro(mylib_get_package name)
+  if(MYLIB_EXTERNAL_DEPENDENCIES)
+    find_package(${name} CONFIG REQUIRED)
+  else()
+    CPMGetPackage(${name})
+  endif()
+endmacro()
+
+if(MYLIB_EXTERNAL_DEPENDENCIES)
+  if(NOT COPACABANA_SOURCE_DIR)
+    message(FATAL_ERROR "[MYLIB] - MYLIB_EXTERNAL_DEPENDENCIES needs COPACABANA_SOURCE_DIR")
+  endif()
+  return()
+endif()
+
+## CMakeLists.txt, after copa_add_option
+if(MYLIB_BUILD_TEST)
+  mylib_get_package(TTS)
+endif()
+```
+
+A package manager configures the project with a copacabana checkout and the prefix of the other
+packages:
+
+```bash
+cmake --preset clang -DMYLIB_EXTERNAL_DEPENDENCIES=ON \
+      -DCOPACABANA_SOURCE_DIR=/path/to/copacabana -DCMAKE_PREFIX_PATH=/path/to/prefix
+```
+
+The job `external-dependencies` of the `integration.yml` of the template runs this configure in CI.
+Each dependency is cloned at its pin in `cmake/dependencies.cmake`, those found by `find_package` are
+installed into `deps/prefix`, and the tests are built and run once no `_deps` directory exists.
+
+Preferring an installed package while fetching the rest needs no switch. CPM reads
+`CPM_USE_LOCAL_PACKAGES` from the command line or the environment, and every `CPMAddPackage` then
+tries `find_package` first.
