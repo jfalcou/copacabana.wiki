@@ -46,6 +46,9 @@ And a row:
 | `args` | none | extra configure arguments, appended after the preset; `$GITHUB_WORKSPACE` in them names the checkout root |
 | `test` | `true` | `false` builds and stops, for executables made for another machine |
 | `memcheck` | the file's | `false` keeps this row out of valgrind |
+| `build-targets` | the file's | targets this row builds, on `main` only |
+| `test-targets` | the file's | the `ctest -R` rule of this row, on `main` only |
+| `parallel` | the file's | jobs of the build and of `ctest` for this row, on `main` only |
 
 ```yaml
 runs-on: ubuntu-latest
