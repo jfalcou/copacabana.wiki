@@ -6,12 +6,13 @@ tools/new-project.py path/to/mylib --remote https://github.com/you/mylib --brief
 
 | Option | Default | Effect |
 |---|---|---|
-| `--remote <url>` | required | where the repository will live, which also decides which CI is written |
+| `--remote <url>` | required | where the repository will live, an `https` url, which also decides which CI is written |
 | `--name <id>` | the directory's name | the project's name, an identifier: lowercase, starting with a letter |
 | `--brief <text>` | none | one line, and it reaches the pages and the README |
 | `--presets <list>` | `native` | groups or names, comma-separated, see [Presets](Presets) |
 | `--no-standalone` | standalone on | leave the single-header target and its publisher out |
-| `--config <file>` | none | every option above, read from a JSON file |
+| `--copacabana-ref <sha>` | the head of copacabana's `main` | the commit both pins of copacabana name, on `main` only |
+| `--config <file>` | none | every option above, read from a JSON file, which the command line overrides |
 
 Everything can come from a file instead:
 
@@ -22,7 +23,7 @@ tools/new-project.py path/to/mylib --config mylib.json
 `--remote` has no default: where a repository will live is not something the script can work out, and
 a guess would put someone else's account in the generated project's documentation, CI and README. It
 also decides which continuous integration is written, GitHub Actions on GitHub, a `.gitlab-ci.yml` on
-GitLab, none elsewhere.
+GitLab, none elsewhere. A trailing `.git` is dropped, since the integration tests append one.
 
 `--presets` takes groups or individual names, comma-separated, rather than shipping the whole matrix to
 a project that needs one row of it:
@@ -35,8 +36,10 @@ a project that needs one row of it:
 | `intel` | `icpx`, `icpx-sycl` |
 
 A name that is not a group is taken as a preset of its own, so `--presets native,nvcc` writes the native
-row plus `nvcc`. A name that is neither is reported. What lands in `CMakePresets.json` is what you asked
-for and nothing else.
+row plus `nvcc`. A name that is neither stops the script. What lands in `CMakePresets.json` is what you
+asked for, and the presets it inherits from. A shared workflow that builds with a preset left out is not
+called: without `gcc-sanitize` and `clang-sanitize` there is no sanitizer job, and without `gcc-coverage`
+no coverage job and no coverage on the pages.
 
 `--no-standalone` leaves out the single-header target for a library that cannot be flattened into one.
 
@@ -86,6 +89,7 @@ blocks:
    that list whenever a job is renamed; see [Troubleshooting](Troubleshooting).
 6. **Fill in `head.html`** beside the `Doxyfile` and draw the card, so that a link to the pages unfurls
    into something; see [Cards And Unfurling](Cards-And-Unfurling).
-7. **Keep both pins on the same reference**: the `uses:` the scaffold wrote, and the `GIT_TAG` of
-   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`. The scaffold leaves them on
-   `main`; move both to a tag the day you want a fixed ground.
+7. **Keep both pins on one commit**: every `uses:` the scaffold wrote, and the `GIT_TAG` of
+   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`. On `main`, the scaffold writes
+   the head of copacabana's `main` into both. A bot moving the two together in one pull request keeps the
+   project current, its CI running on the change before it lands.
