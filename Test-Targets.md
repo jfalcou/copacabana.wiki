@@ -39,7 +39,7 @@ copa_glob_unit( [PATTERN <glob>] [RELATIVE <dir>] [INTERFACE <target>] [TARGET <
 | Name | Default | Effect |
 |---|---|---|
 | `PATTERN` | `*.cpp` | glob, taken relative to `RELATIVE` |
-| `RELATIVE` | `<source>/test` | the base the target names are derived from |
+| `RELATIVE` | the current source directory | the base the glob, the sources, and the target names are read from |
 | `INTERFACE` | none | target every unit links against, typically the one carrying your test framework |
 | `TARGET` | `<project>-test` | the aggregate to gather under |
 | `EXTENSION` | `exe` | the target name suffix |
@@ -73,7 +73,10 @@ copa_glob_unit( [PATTERN <glob>] [RELATIVE <dir>] [INTERFACE <target>] [TARGET <
 - Units are kept out of the default build, so building everything does not compile the test tree by
   accident. Name the aggregate, or an intermediate target, or pass `IMPLICIT`.
 - Under a toolchain setting `CMAKE_CROSSCOMPILING_CMD`, the ctest entry runs the executable through it,
-  which is how the QEMU presets run what they build.
+  which is how the QEMU presets run what they build. A command with arguments is a CMake list,
+  `qemu-aarch64;-L;/usr/aarch64-linux-gnu`, which ctest receives word by word.
+- `RELATIVE` defaults to the current source directory on `main`, where it was `<top-level source>/test`,
+  which a project nested in another build could not use.
 
 ## `copa_make_unit`
 
@@ -94,9 +97,9 @@ copa_make_unit( FILES <file>... [INTERFACE <target>] [TARGET <name>] [EXTENSION 
 | `FILES` | required | the sources, one executable each |
 | `INTERFACE` | none | target every unit links against |
 | `TARGET` | `<project>-test` | the aggregate to gather under |
-| `EXTENSION` | none | the target name suffix |
-| `ROOT` | none | the tree named in the status message |
-| `DESTINATION` | none | output subdirectory under the build tree |
+| `EXTENSION` | `exe` | the target name suffix |
+| `ROOT` | none | absolute, the directory `FILES` are read from, relative, a label in the status message |
+| `DESTINATION` | `unit` | output subdirectory under the build tree |
 | `PCH` | none | precompiled header target to reuse |
 | `IMPLICIT` | `0` | `1` leaves the units in the default build |
 | `DEPENDENCIES` | none | targets each unit waits for |
@@ -112,9 +115,9 @@ copa_make_unit( FILES <file>... [INTERFACE <target>] [TARGET <name>] [EXTENSION 
 
 **Notes**
 
-- This is the layer `copa_glob_unit` calls once it has expanded its glob, and it fills in no defaults of
-  its own. A direct call gives `EXTENSION` and `DESTINATION` itself, or gets targets named `unit.foo.`
-  written to the build root.
+- This is the layer `copa_glob_unit` calls once it has expanded its glob. On `main`, it defaults
+  `EXTENSION` to `exe` and `DESTINATION` to `unit`, where a direct call without them got targets named
+  `unit.foo.` written to the build root.
 - `IMPLICIT` takes a value here rather than being a flag, because the glob forwards the state of its own.
 
 ## `copa_make_single_unit`
@@ -137,7 +140,7 @@ copa_make_single_unit( NAME <name> FILES <file>... [INTERFACE <target>] [TARGET 
 | `INTERFACE` | none | target the executable links against |
 | `TARGET` | `<project>-test` | the aggregate to gather under |
 | `EXTENSION` | `exe` | the target name suffix |
-| `ROOT` | none | unused, accepted so a call can be moved from `copa_make_unit` |
+| `ROOT` | none | as for `copa_make_unit`: absolute, the directory `FILES` are read from |
 | `DESTINATION` | `unit` | output subdirectory under the build tree |
 | `PCH` | none | precompiled header target to reuse |
 | `DEPENDENCIES` | none | targets the executable waits for |
@@ -152,7 +155,7 @@ copa_make_single_unit( NAME <name> FILES <file>... [INTERFACE <target>] [TARGET 
 **Notes**
 
 - It takes no `QUIET`, having nothing to say: there is one target and its name was given.
-- The executable stays in the default build, unlike the ones the other two generate.
+- On `main`, the executable stays out of the default build, as the ones the other two generate do.
 
 ## `copa_glob_failure_unit` and `copa_make_failure_unit`
 
@@ -168,9 +171,9 @@ copa_make_failure_unit( FILE <file> [ROOT <dir>] [NAME <target>] [INTERFACE <tar
 | Name | Default | Effect |
 |---|---|---|
 | `PATTERN` | `failure/*.cpp` | glob, taken relative to `RELATIVE` |
-| `RELATIVE` | `<source>/test` | the base the target names are derived from |
+| `RELATIVE` | the current source directory | the base the glob and the target names are read from |
 | `FILE` | required | the single source, relative to `ROOT` |
-| `ROOT` | `<source>/test` | the base that source sits under |
+| `ROOT` | the current source directory | the base that source sits under |
 | `NAME` | derived from the path | the target name |
 | `INTERFACE` | none | target the source links against |
 | `QUIET` | off | silence its `message(STATUS ...)` |
