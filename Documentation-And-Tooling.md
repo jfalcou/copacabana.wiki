@@ -56,7 +56,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - `TAGFILES` downloads `<url>/<name>.tag` before the target runs, which is what makes a reference into
   another library resolve, since doxygen fetches nothing itself. It also hands doxygen every symbol that
   library documents, and those land in the search box, so the generated index is trimmed afterwards. A
-  URL that does not answer warns and leaves the links dead rather than failing the configure.
+  URL that does not answer warns rather than failing the configure. On `main`, the copy of an earlier
+  configure is kept and still links, and without a copy the links are dead.
 - The GitHub corner is drawn only when `copa_project_version` was told where the project lives. See
   [`REPOSITORY`](Packaging-And-Install#copa_project_version).
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
