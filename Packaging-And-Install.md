@@ -46,7 +46,7 @@ copa_show_options( [QUIET] )
 |---|---|---|
 | `<name>`, `<help>`, `<default>` | required | the three arguments of `option()`, and that is what is called |
 | `LABEL` | the name without the project's prefix, as words | what the summary calls it: `MYLIB_COMPILE_COST` reads `Compile cost` |
-| `QUIET` | off | print nothing; the project's own `<PROJECT>_QUIET` does the same without being passed |
+| `QUIET` | off | print nothing, as the project's own `<PROJECT>_QUIET` does without being passed |
 
 **Sets**
 
@@ -158,14 +158,14 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 
 **Requires**
 
-- a Python interpreter, `embed.py` being what does the flattening; without one the target is not
+- a Python interpreter, `embed.py` being what does the flattening. Without one the target is not
   created and a status line says so
 
 **Notes**
 
 - `OUTPUT` is an absolute directory and `DESTINATION` a directory relative to the source tree, under
-  which `ROOT` is appended; give one or the other. `OUTPUT "${PROJECT_BINARY_DIR}"` keeps the header out
-  of the tree, `DESTINATION standalone` publishes it in it.
+  which `ROOT` is appended. The two exclude each other. `OUTPUT "${PROJECT_BINARY_DIR}"` keeps the
+  header out of the tree, `DESTINATION standalone` publishes it in it.
 - Leave `TARGET` alone: `<project>-standalone` is what the
   [standalone workflow](Standalone-Workflow) builds, and the shape the doxygen and test targets take.
 - Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. A dependency's

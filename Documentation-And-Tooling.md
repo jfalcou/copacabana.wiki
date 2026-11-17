@@ -63,8 +63,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
   or that has no doxygen to run, downloads nothing.
 - A `head.html` beside the `Doxyfile` is copied verbatim into the generated `<head>`, and nothing is
-  emitted without it. It is where the Open Graph tags and the social card go; see
-  [Cards And Unfurling](Cards-And-Unfurling).
+  emitted without it. It holds the Open Graph tags and the social card, as
+  [Cards And Unfurling](Cards-And-Unfurling) describes.
 
 ## `copa_setup_pch`
 
