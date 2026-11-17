@@ -133,3 +133,7 @@ copa_setup_precommit_hooks( [QUIET] )
 - Absent the hooks, it prints how to get them once per configure. That banner is what `QUIET` turns off.
 - The banner is also skipped when `CI` is set in the environment, which a GitHub runner always does: nobody
   reads it there and the next job starts from a clean machine. That guard came in v9.
+- A nested project, such as a dependency added by CPM, gets neither the banner nor the target, on `main`
+  only.
+- The path of the hook is the output of `git rev-parse --git-path`: the hook of the main checkout for a
+  worktree, and the hook of the directory named by `core.hooksPath` if set, on `main` only.

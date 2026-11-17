@@ -97,7 +97,7 @@ copa_setup_install( LIBRARY <name>
 | `NAMESPACE` | `LIBRARY` | the alias prefix |
 | `FEATURES` | none | compile features carried by the interface target |
 | `INCLUDE` | none | header directories to install |
-| `DOC` | none | files installed next to the headers, typically the licence |
+| `DOC` | none | files installed into `CMAKE_INSTALL_DOCDIR`, typically the license |
 | `LIB` | none | extra files dropped in the library directory |
 | `COMPATIBILITY` | `SameMajorVersion` | so 4.0.1 answers a request for 4.0 |
 | `ARCH_INDEPENDENT` | `YES` | `share/<name>` rather than `lib/cmake/<name>` |
@@ -125,6 +125,9 @@ copa_setup_install( LIBRARY <name>
 - `ARCH_INDEPENDENT NO` writes a version file that checks the pointer width, and puts the package
   beside the binaries it has to match. `find_package` searches both trees, so this says what the
   package is rather than where it can be found.
+- A nested project, such as a dependency added by CPM, installs its `DOC` files into
+  `share/doc/<PROJECT_NAME>`, since the `CMAKE_INSTALL_DOCDIR` it inherits names the directory of the
+  outer project, on `main` only.
 
 ## `copa_setup_standalone`
 
