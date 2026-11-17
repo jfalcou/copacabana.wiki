@@ -43,7 +43,8 @@ jobs:
 
 **Produces**
 
-- tags `latest`, `YYYY.MM.DD` for the day of the build, and the short commit
+- tags `YYYY.MM.DD` for the day of the build and the short commit, and `latest` on a build of the default
+  branch, on `main` only
 - a user `<project>`, with `/home/<project>` as working directory
 - an install by `cmake --install`, with `<PROJECT>_BUILD_TEST` and `<PROJECT>_BUILD_DOCUMENTATION` off
 
@@ -54,6 +55,7 @@ jobs:
 - A finish script runs as root in a copy of the sources, with `COPA_HOME` naming the home directory of that user. It
   copies files an image ships beyond its install, and runs a smoke test. When it fails, the build fails and nothing
   is pushed.
-- Sources leave the image after the finish script, and the home directory then belongs to the user.
+- The sources and the setup script are mounted for their step and never copied, so no layer of the pushed
+  image holds them, `.git` included, on `main` only. The home directory then belongs to the user.
 - Layers are cached in the Actions cache: a cache tag in GHCR would show as its newest image.
 - An `org.opencontainers.image.source` label names the repository, so `GITHUB_TOKEN` can push the image.
