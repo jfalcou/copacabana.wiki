@@ -44,7 +44,9 @@ no coverage job and no coverage on the pages.
 `--no-standalone` leaves out the single-header target for a library that cannot be flattened into one.
 
 The name reaches a namespace, a CMake target and an option prefix, so it has to be an identifier
-everywhere: lowercase, starting with a letter.
+everywhere: lowercase, starting with a letter. A long name lengthens the CMake lines. The script lays
+them out with cmake-format when it is on the `PATH`, and otherwise the first `pre-commit run` does, the
+next one passing once its changes are staged.
 
 What it copies is `tools/template`, a working project named sample. A job in this repository scaffolds
 one, configures it and builds what it declares, so the template cannot drift from what copacabana
@@ -69,6 +71,10 @@ On GitHub, `.github/workflows/` holds:
 plus `.github/dependabot.yml`, which keeps every `uses:` SHA and its `# vN` comment maintained, and the
 issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a matrix
 file with no row left goes too, along with the job that read it.
+
+On `main` only, `linux.yml` also holds a `gcc16` row, the `gcc` preset built with GCC 16, which
+`.github/scripts/g++-16.sh` puts on the `PATH` as `g++`. A script goes when no file left names it, the
+runner of a toolchain with its toolchain file and the setup of a row with its row.
 
 ## First day
 

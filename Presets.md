@@ -36,6 +36,10 @@ A cross preset names a toolchain file under `test/toolchain/`, which the scaffol
 the preset is kept, and which needs the [image](Reusable-Workflows#what-they-share) or something
 carrying the same toolchains.
 
+On `main` only, `gcc` and `clang` set `CMAKE_CXX_COMPILER` to `g++` and `clang++` rather than naming a
+toolchain file. `wasm` and `rvv128` run their tests through `run_wasm.sh` and `run_rvv128.sh` beside
+their toolchain file, which the scaffolder writes with it.
+
 `clang-compile-cost` is **not** written by the scaffolder. Add it when you adopt the measurement, as
 `clang` plus an option reaching `copa_setup_compile_cost`, the way `sanitize` and `coverage` are mixed
 in:
