@@ -1,7 +1,7 @@
-Every workflow and both composite actions drive CMake through `CMakePresets.json`. This page is the
-contract: which names are expected, by whom, and what each has to turn on.
+Every workflow and both composite actions drive CMake through `CMakePresets.json`. They expect presets
+by name, each with what it has to turn on.
 
-## What the workflows expect
+## Presets the workflows expect
 
 | Preset | Expected by | Has to |
 |---|---|---|
@@ -13,7 +13,7 @@ contract: which names are expected, by whom, and what each has to turn on.
 `documentation.yml`, `integration.yml` and `package-standalone.yml` use no preset: they configure with
 `-D<PROJECT>_BUILD_TEST=OFF` and build one target.
 
-## What the scaffolder writes
+## Presets the scaffolder writes
 
 The template carries twenty-five configure presets, and [`tools/new-project.py`](Starting-A-Project)
 keeps the groups asked for, hidden ones always included:
@@ -49,7 +49,7 @@ in:
 { "name": "clang-compile-cost", "inherits": ["clang", "compile-cost"] }
 ```
 
-## The one rule
+## Single rule
 
 A preset is the whole configuration, not a compiler name. The measurement pages say why in numbers:
 naming the compiler alone left `CMAKE_CXX_FLAGS` empty in one project, dropped a define every other job

@@ -78,13 +78,12 @@ runner of a toolchain with its toolchain file and the setup of a row with its ro
 
 ## First day
 
-The script stops at the tree. What follows is what a new repository still needs, in the order it
-blocks:
+The script stops at the tree. A new repository then still needs, in the order each blocks:
 
 1. **Push it**, and open the first pull request rather than pushing to `main`: the matrices only run
    on pull requests.
 2. **Install the hooks** in your clone, `pre-commit install`. The configure prints a banner until you
-   do, and nothing else installs them; commits made before that will be refused by the CI for
+   do, and nothing else installs them. Commits made before that will be refused by the CI for
    formatting.
 3. **Create the `standalone` branch**, once, empty, if you kept the standalone: the publisher commits
    onto it and does not create it. The command is on the [Standalone](Standalone-Workflow) page.
@@ -92,9 +91,9 @@ blocks:
    workflow deploys there and the branch exists once it has run.
 5. **Write the ruleset** for `main`: require a pull request, and require the checks by their contexts,
    `Meta Checks / Pre-commit` and the names the matrices declare, `Linux`, `MacOS`, `Windows`. Reread
-   that list whenever a job is renamed; see [Troubleshooting](Troubleshooting).
+   that list whenever a job is renamed, as [Troubleshooting](Troubleshooting) says.
 6. **Fill in `head.html`** beside the `Doxyfile` and draw the card, so that a link to the pages unfurls
-   into something; see [Cards And Unfurling](Cards-And-Unfurling).
+   into something, as [Cards And Unfurling](Cards-And-Unfurling) describes.
 7. **Keep both pins on one commit**: every `uses:` the scaffold wrote, and the `GIT_TAG` of
    `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`. On `main`, the scaffold writes
    the head of copacabana's `main` into both. A bot moving the two together in one pull request keeps the
