@@ -38,7 +38,7 @@ copa_glob_unit( [PATTERN <glob>] [RELATIVE <dir>] [INTERFACE <target>] [TARGET <
 
 | Name | Default | Effect |
 |---|---|---|
-| `PATTERN` | `*.cpp` | glob, taken relative to `RELATIVE` |
+| `PATTERN` | `*.cpp` | glob, relative to `RELATIVE` unless it is an absolute path |
 | `RELATIVE` | the current source directory | the base the glob, the sources, and the target names are read from |
 | `INTERFACE` | none | target every unit links against, typically the one carrying your test framework |
 | `TARGET` | `<project>-test` | the aggregate to gather under |
@@ -170,7 +170,7 @@ copa_make_failure_unit( FILE <file> [ROOT <dir>] [NAME <target>] [INTERFACE <tar
 
 | Name | Default | Effect |
 |---|---|---|
-| `PATTERN` | `failure/*.cpp` | glob, taken relative to `RELATIVE` |
+| `PATTERN` | `failure/*.cpp` | glob, relative to `RELATIVE` unless it is an absolute path |
 | `RELATIVE` | the current source directory | the base the glob and the target names are read from |
 | `FILE` | required | the single source, relative to `ROOT` |
 | `ROOT` | the current source directory | the base that source sits under |
