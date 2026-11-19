@@ -185,7 +185,7 @@ copa_make_failure_unit( FILE <file> [ROOT <dir>] [NAME <target>] [INTERFACE <tar
 
 **Notes**
 
-- Some of what a library promises is that certain code will not compile. A `static_assert` guarding an
+- Part of the interface of a library is code that does not compile. A `static_assert` guarding an
   interface, a concept refusing a type: nothing exercises those, and a refactor that disarms one is silent.
 - The test passes only when the compiler rejects the source and says what the source declared it would
   say, one line per diagnostic:
