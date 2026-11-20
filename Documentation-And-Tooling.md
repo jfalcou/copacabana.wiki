@@ -21,7 +21,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 | `DESTINATION` | `<build>/docs` | where the pages are written |
 | `TARGET` | `<project>-doxygen` | the target name |
 | `TAGFILES` | none | `<name>=<url>` pairs, one per project to resolve references into |
-| `GODBOLT_LIBRARIES` | none | what Compiler Explorer loads, in this order |
+| `GODBOLT_LIBRARIES` | none | the libraries Compiler Explorer loads, in this order, each at `trunk` or at the version after an `@` |
 | `GODBOLT_COMPILER` | `clang1600` | the Compiler Explorer compiler id |
 | `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | the command line it compiles with |
 | `COLOR_HUE` | `220` | the hue of the whole theme, in degrees |
@@ -58,6 +58,8 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
   library documents, and those land in the search box, so the generated index is trimmed afterwards. A
   URL that does not answer warns rather than failing the configure. On `main`, the copy of an earlier
   configure is kept and still links, and without a copy the links are dead.
+- On `main` only, a name of `GODBOLT_LIBRARIES` followed by `@<version>` loads that version,
+  `nanobench@4311` for one, and the button loads the libraries of the list alone.
 - The GitHub corner is drawn only when `copa_project_version` was told where the project lives. See
   [`REPOSITORY`](Packaging-And-Install#copa_project_version).
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
