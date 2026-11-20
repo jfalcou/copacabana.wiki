@@ -23,7 +23,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 | `TAGFILES` | none | `<name>=<url>` pairs, one per project to resolve references into |
 | `GODBOLT_LIBRARIES` | none | the libraries Compiler Explorer loads, in this order, each at `trunk` or at the version after an `@` |
 | `GODBOLT_COMPILER` | `clang1600` | the Compiler Explorer compiler id |
-| `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | the command line it compiles with |
+| `GODBOLT_OPTIONS` | `-O3 -std=c++20 -DNDEBUG` | compiler options for the request |
 | `COLOR_HUE` | `220` | the hue of the whole theme, in degrees |
 | `COLOR_SATURATION` | `39` | its saturation, as a percentage |
 | `COLOR_LIGHTNESS` | `45` | the lightness the shades are derived around |
@@ -48,13 +48,13 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 
 **Notes**
 
-- `TARGET` is the one argument to leave alone: the shared documentation workflow looks for
+- `TARGET` should stay as it is: the shared documentation workflow looks for
   `<project>-doxygen`.
 - The colour is four numbers rather than a stylesheet, so the shades doxygen tints its own widgets with
   and the ones doxygen-awesome reads cannot drift apart. They are doxygen's own defaults, so a project
-  that says nothing about colour gets the pages doxygen would have given it.
-- `TAGFILES` downloads `<url>/<name>.tag` before the target runs, which is what makes a reference into
-  another library resolve, since doxygen fetches nothing itself. It also hands doxygen every symbol that
+  that says nothing about colour keeps the colours doxygen gives by default.
+- `TAGFILES` downloads `<url>/<name>.tag` before the target runs, so that a reference into
+  another library resolves, since doxygen fetches nothing itself. It also hands doxygen every symbol that
   library documents, and those land in the search box, so the generated index is trimmed afterwards. A
   URL that does not answer warns rather than failing the configure. On `main`, the copy of an earlier
   configure is kept and still links, and without a copy the links are dead.
@@ -65,7 +65,7 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
   or that has no doxygen to run, downloads nothing.
 - A `head.html` beside the `Doxyfile` is copied verbatim into the generated `<head>`, and nothing is
-  emitted without it. It holds the Open Graph tags and the social card, as
+  emitted without one. It holds Open Graph tags and a social card, as
   [Cards And Unfurling](Cards-And-Unfurling) describes.
 
 ## `copa_setup_pch`
@@ -83,10 +83,10 @@ copa_setup_pch( TARGET <name> [INTERFACES <target>...] [HEADERS <file>...]
 | Name | Default | Effect |
 |---|---|---|
 | `TARGET` | required | names the generated target `<TARGET>_pch` |
-| `INTERFACES` | none | targets it links against, so the headers are precompiled with those flags |
+| `INTERFACES` | none | targets the header links against, so the headers are precompiled with those flags |
 | `HEADERS` | none | the headers to precompile, relative to the source tree |
 | `PROPERTIES` | none | passed to `set_target_properties` on the generated target |
-| `AUTONOMOUS` | off | leave the generated translation unit empty rather than giving it a `main` |
+| `AUTONOMOUS` | off | leave the generated translation unit empty rather than with a `main` |
 
 **Creates**
 
@@ -95,15 +95,15 @@ copa_setup_pch( TARGET <name> [INTERFACES <target>...] [HEADERS <file>...]
 
 **Sets**
 
-- `PROJECT_PCH_TARGET` in the calling scope, so the units can name it without spelling the suffix
+- `PROJECT_PCH_TARGET` in the calling scope, so units name that target without spelling its suffix
 
 **Notes**
 
-- The precompiled header has to be built the way its consumers are, which is why `INTERFACES` exists: a
-  unit reusing a header compiled under different flags gets it recompiled, silently, and the target
-  bought nothing.
-- It waits for the standalone target when there is one, so a flattened header is regenerated before it
-  is precompiled.
+- The precompiled header must be built the way its consumers are, so `INTERFACES` names them: a unit
+  reusing a header compiled under different flags gets the header recompiled, silently, and the
+  target bought nothing.
+- The target waits for a standalone target, if the project has one, so a flattened header is
+  regenerated before its precompilation.
 
 ## `copa_setup_precommit_hooks`
 
@@ -129,10 +129,10 @@ copa_setup_precommit_hooks( [QUIET] )
 
 **Notes**
 
-- It does nothing when the source tree is not a git checkout, or when `pre-commit` is not on the path,
-  so it is safe to call unconditionally: a consumer building your library from a tarball is not asked
-  to install anything.
-- Absent the hooks, it prints how to get them once per configure. That banner is what `QUIET` turns off.
+- The function does nothing if the source tree is not a git checkout, or if `pre-commit` is not on the
+  path, so it can be called unconditionally: a consumer building your library from a tarball is not
+  asked to install anything.
+- Absent the hooks, the configure prints how to get them, once. `QUIET` turns that banner off.
 - The banner is also skipped when `CI` is set in the environment, which a GitHub runner always does: nobody
   reads it there and the next job starts from a clean machine. That guard came in v9.
 - A nested project, such as a dependency added by CPM, gets neither the banner nor the target, on `main`
