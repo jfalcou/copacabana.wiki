@@ -22,18 +22,17 @@ copa_project_version([MAJOR <n>] [MINOR <n>] [PATCH <n>] [REPOSITORY <url>] [QUI
 
 - `PROJECT_VERSION` and its `_MAJOR`, `_MINOR` and `_PATCH` parts, under the names `project(VERSION)`
   would have used
-- `COPA_PROJECT_REPOSITORY`, which carries the repository to whoever needs it
+- `COPA_PROJECT_REPOSITORY`, the repository the other functions read
 
 **Notes**
 
-- `project()` accepts digits only, which is why this function exists: a version like `1.2.3a` has to
-  come from somewhere.
-- `REPOSITORY` is what the GitHub corner of the generated documentation links to. Without it no corner
-  is drawn: copacabana knows the project's name, not who owns it.
+- `project()` accepts digits only, so a version such as `1.2.3a` has to be declared by this function.
+- `REPOSITORY` is where the GitHub corner of generated documentation links. Without a repository no
+  corner is drawn: copacabana knows the name of a project, not its owner.
 
 ## `copa_add_option` and `copa_show_options`
 
-Declares an option and remembers it, so that the summary a configure prints cannot miss one.
+Declares an option and records its label, so that the summary a configure prints lists every option.
 
 ```cmake
 copa_add_option( <name> <help> <default> [LABEL <text>] )
@@ -45,21 +44,21 @@ copa_show_options( [QUIET] )
 | Name | Default | Effect |
 |---|---|---|
 | `<name>`, `<help>`, `<default>` | required | the three arguments of `option()`, and that is what is called |
-| `LABEL` | the name without the project's prefix, as words | what the summary calls it: `MYLIB_COMPILE_COST` reads `Compile cost` |
-| `QUIET` | off | print nothing, as the project's own `<PROJECT>_QUIET` does without being passed |
+| `LABEL` | the name without the prefix of the project, as words | the label in the summary: `MYLIB_COMPILE_COST` reads `Compile cost` |
+| `QUIET` | off | print nothing, as `<PROJECT>_QUIET` does without being passed |
 
 **Sets**
 
 - the option, exactly as `option()` would
 - a per-project list of what was declared, in order, and the label of each
-- `<PROJECT>_QUIET`, declared by `copa_show_options` since that is what reads it: one switch for the
-  whole configure output, existing whether or not the project thought of it, and absent from the
-  summary it silences
+- `<PROJECT>_QUIET`, declared by `copa_show_options`, its reader: a single switch for the whole
+  configure output, declared even in a project that never names it, and absent from the summary it
+  silences
 
 **Creates**
 
-- with `copa_show_options`, the block a configure prints, the build type first when there is one,
-  then one aligned line per option:
+- with `copa_show_options`, the block a configure prints: the build type first when set, then an
+  aligned line per option:
 
   ```
   -- [MYLIB] - Building in Debug mode
@@ -69,12 +68,13 @@ copa_show_options( [QUIET] )
 
 **Notes**
 
-- A call converts from `option()` by changing the word. The point is the memory: the summary used to be
-  written by hand, one `message()` per option, and the last option added was the one it forgot.
+- A call converts from `option()` by changing the word. The summary then lists every option declared,
+  where a summary written by hand, a `message()` per option, misses the last option added.
 - The list is kept per project, so a build holding two consumers, a library and the test framework it
-  pulls, prints each one's options under its own name.
-- Declare the options after `copacabana.cmake` is included, since the function comes from there, and
-  read them after: a `SAMPLE_BUILD_TEST` tested before its declaration is undefined outside a preset.
+  pulls, prints the options of each under the name of that project.
+- Declare the options after `copacabana.cmake` is included, since that file defines the function, and
+  read them after: a `SAMPLE_BUILD_TEST` tested before its declaration is undefined if no preset sets
+  a value.
 
 ## `copa_setup_install`
 
@@ -118,16 +118,16 @@ copa_setup_install( LIBRARY <name>
 
 **Notes**
 
-- The package config is generated rather than read from your tree, so it carries `@PACKAGE_INIT@`, the
-  `set_and_check` helpers, paths that survive a relocated prefix, and somewhere for `find_dependency`
-  to go.
-- The target is an `INTERFACE` library, so a compiled one still wants its own `install(TARGETS ...)`.
+- The package config is generated rather than read from your tree. It carries `@PACKAGE_INIT@` and the
+  `set_and_check` helpers, paths that survive a relocated prefix, and a place for `find_dependency`.
+- The target is an `INTERFACE` library, so a compiled library still needs an `install(TARGETS ...)` of
+  its own.
 - `ARCH_INDEPENDENT NO` writes a version file that checks the pointer width, and puts the package
-  beside the binaries it has to match. `find_package` searches both trees, so this says what the
-  package is rather than where it can be found.
+  beside the binaries it has to match. `find_package` searches both trees, so this choice states what
+  a package is, not where `find_package` looks.
 - A nested project, such as a dependency added by CPM, installs its `DOC` files into
-  `share/doc/<PROJECT_NAME>`, since the `CMAKE_INSTALL_DOCDIR` it inherits names the directory of the
-  outer project, on `main` only.
+  `share/doc/<PROJECT_NAME>`, since its inherited `CMAKE_INSTALL_DOCDIR` names a directory of the outer
+  project, on `main` only.
 
 ## `copa_setup_standalone`
 
@@ -153,23 +153,23 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
 
 **Creates**
 
-- the target, which writes `<FILE>` into `OUTPUT` or `DESTINATION`, one or the other being given, and
-  lists it among what `clean` removes
+- the target, which writes `<FILE>` into the directory `OUTPUT` or `DESTINATION` gives and adds that
+  header to what `clean` removes
 
 **Requires**
 
-- a Python interpreter, `embed.py` being what does the flattening. Without one the target is not
+- a Python interpreter, since `embed.py` does the flattening. Without Python the target is not
   created and a status line says so
 
 **Notes**
 
 - `OUTPUT` is an absolute directory and `DESTINATION` a directory relative to the source tree, under
   which `ROOT` is appended. The two exclude each other. `OUTPUT "${PROJECT_BINARY_DIR}"` keeps the
-  header out of the tree, `DESTINATION standalone` publishes it in it.
+  header out of the tree, `DESTINATION standalone` publishes the file there.
 - Leave `TARGET` alone: `<project>-standalone` is what the
   [standalone workflow](Standalone-Workflow) builds, and the shape the doxygen and test targets take.
-- Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. A dependency's
-  headers stay as includes, which is what a single-header library that depends on another wants.
+- Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. The headers of a
+  dependency stay as includes, which suits a single-header library that depends on another.
 - On `main` only, the header keeps the comments above the first preprocessor line of `FILE`, its
   license, and drops every other comment. String and character literals pass whole, raw strings
   included.
@@ -198,16 +198,16 @@ copa_setup_cpack( [VENDOR <name>] [DESCRIPTION <text>] [MAINTAINER <who>] [LICEN
 
 **Sets**
 
-- `CPACK_PACKAGE_NAME` to the project's name, and the version, vendor, description, maintainer and
+- `CPACK_PACKAGE_NAME` to the project name, and the version, vendor, description, maintainer and
   licence from what was given
 - `CPACK_GENERATOR` for the platform: `TGZ;DEB;RPM` on Linux, `TGZ;DragNDrop` on macOS, `ZIP` on
-  Windows, so one `cpack` run in the build tree produces every package the host can make
+  Windows, so a single `cpack` run in the build tree produces every package the host can make
 
 **Notes**
 
-- The packages are built from the install tree [`copa_setup_install`](#copa_setup_install) declares,
+- Packages are built from the install tree [`copa_setup_install`](#copa_setup_install) declares,
   so a file that is not installed is not packaged either.
 - The dependency lists are handed to dpkg and rpm as written, in their own syntax: `libc6 (>= 2.28)`
   for one, `glibc >= 2.28` for the other.
-- The generator list is fixed before CPack is included, because including it rewrites
-  `CPACK_GENERATOR` with the list it derives on its own.
+- A generator list is fixed before CPack is included, because the include of CPack rewrites
+  `CPACK_GENERATOR` with a list of its own.
