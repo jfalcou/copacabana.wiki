@@ -170,6 +170,9 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
   [standalone workflow](Standalone-Workflow) builds, and the shape the doxygen and test targets take.
 - Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. A dependency's
   headers stay as includes, which is what a single-header library that depends on another wants.
+- On `main` only, the header keeps the comments above the first preprocessor line of `FILE`, its
+  license, and drops every other comment. String and character literals pass whole, raw strings
+  included.
 
 ## `copa_setup_cpack`
 
