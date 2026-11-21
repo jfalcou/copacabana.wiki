@@ -1,100 +1,218 @@
-`tools/new-project.py` writes a repository copacabana can build, test, document and package:
+`tools/new-project.py` writes a repository that copacabana builds, tests, documents, and packages.
+
+The tree is a copy of `tools/template`, a working project named `sample`.
+
+A copacabana job scaffolds, configures, and builds a project from this template, so a change that breaks the template
+fails CI.
+
+## Synopsis
 
 ```bash
-tools/new-project.py path/to/mylib --remote https://github.com/you/mylib --brief "What it does"
+tools/new-project.py <directory> --remote <url> [--name <id>] [--brief <text>] [--presets <list>] [--no-standalone]
+tools/new-project.py <directory> --config <file>
 ```
+
+## Arguments
 
 | Option | Default | Effect |
 |---|---|---|
-| `--remote <url>` | required | where the repository will live, an `https` url, which also decides which CI is written |
-| `--name <id>` | the directory's name | the project's name, an identifier: lowercase, starting with a letter |
-| `--brief <text>` | none | one line, and it reaches the pages and the README |
-| `--presets <list>` | `native` | groups or names, comma-separated, see [Presets](Presets) |
-| `--no-standalone` | standalone on | leave the single-header target and its publisher out |
-| `--copacabana-ref <sha>` | the head of copacabana's `main` | the commit both pins of copacabana name, on `main` only |
-| `--config <file>` | none | every option above, read from a JSON file, which the command line overrides |
+| `--remote <url>` | required | repository URL, which selects the continuous integration |
+| `--name <id>` | directory name | project name, an identifier |
+| `--brief <text>` | `A C++20 library` | project description, written to its pages and its README |
+| `--presets <list>` | `native` | comma-separated groups and presets, see [Presets](Presets) |
+| `--no-standalone` | standalone on | no single-header target and no publisher, for a library that cannot be flattened into one header |
+| `--config <file>` | none | JSON file of options |
 
-Everything can come from a file instead:
+### Remote
 
-```bash
-tools/new-project.py path/to/mylib --config mylib.json
-```
+`--remote` has no default (a guessed URL would put another account into generated documentation, CI, and README
+files).
 
-`--remote` has no default: where a repository will live is not something the script can work out, and
-a guess would put someone else's account in the generated project's documentation, CI and README. It
-also decides which continuous integration is written, GitHub Actions on GitHub, a `.gitlab-ci.yml` on
-GitLab, none elsewhere. A trailing `.git` is dropped, since the integration tests append one.
+The URL host selects which continuous integration is generated:
 
-`--presets` takes groups or individual names, comma-separated, rather than shipping the whole matrix to
-a project that needs one row of it:
+- `github.com`: GitHub Actions workflows
+- a host whose name contains `gitlab`: a `.gitlab-ci.yml`
+- another host: none
 
-| group | presets |
+### Name
+
+The project name is used as namespace, CMake target name, and option prefix, so it must be an identifier (lowercase
+letters, digits, underscores, starting with a letter).
+
+Longer names produce longer CMake lines, which cmake-format can wrap during scaffolding if installed. Without
+cmake-format, wrapping happens at the first `pre-commit run`. The second run passes once these changes are staged.
+
+### Directory
+
+The directory can be absent or empty.
+
+### Configuration file
+
+A configuration file is a JSON object holding options by name, with presets given as an array.
+
+Options from the file apply wherever the command line omits them. Presets from the file replace command-line presets.
+
+## Presets
+
+Each value of `--presets` can be a group or an individual preset:
+
+| Group | Presets |
 |---|---|
 | `native` | `gcc`, `clang`, `clang-macos`, `msvc`, `clangcl`, and the `-sanitize` and `-coverage` variants of the first two |
 | `cross` | `gcc-aarch64`, `gcc-aarch64-sve`, `gcc-aarch64-sve2`, `gcc-ppc64`, `wasm`, `rvv128` |
 | `cuda` | `nvcc`, `clang-cuda` |
 | `intel` | `icpx`, `icpx-sycl` |
 
-A name that is not a group is taken as a preset of its own, so `--presets native,nvcc` writes the native
-row plus `nvcc`. A name that is neither stops the script. What lands in `CMakePresets.json` is what you
-asked for, and the presets it inherits from. A shared workflow that builds with a preset left out is not
-called: without `gcc-sanitize` and `clang-sanitize` there is no sanitizer job, and without `gcc-coverage`
-no coverage job and no coverage on the pages.
+An unknown name produces a warning, without stopping the scaffold.
 
-`--no-standalone` leaves out the single-header target for a library that cannot be flattened into one.
+`CMakePresets.json` contains selected presets plus their hidden parents.
 
-The name reaches a namespace, a CMake target and an option prefix, so it has to be an identifier
-everywhere: lowercase, starting with a letter. A long name lengthens the CMake lines. The script lays
-them out with cmake-format when it is on the `PATH`, and otherwise the first `pre-commit run` does, the
-next one passing once its changes are staged.
+Matrix rows and toolchain files are written for selected presets only. A matrix file left without rows is not
+written, nor is the job reading it.
 
-What it copies is `tools/template`, a working project named sample. A job in this repository scaffolds
-one, configures it and builds what it declares, so the template cannot drift from what copacabana
-expects without saying so.
+## Examples
 
-## Files it writes for the CI
+### GitHub project
 
-On GitHub, `.github/workflows/` holds:
+Native presets and the standalone header:
 
-- `ci.yml`, the gate and the matrices: the [hosted pre-commit](Precommit-Workflow) named `Meta Checks`,
-  a job that generates the standalone header and compiles against it, the
-  [sanitizers](Sanitizers-Workflow) and the [coverage](Coverage-Workflow), and then three calls to
-  the [hosted matrix](Matrix-Workflow), which wait on the first three and read
-  `.github/matrices/linux.yml`, `macos.yml` and `windows.yml`, the rows of each platform
-- `documentation.yml`, calling the [hosted one](Documentation-Workflow) with `coverage: true`
-- `integration.yml`, calling the [hosted one](Integration-Workflow) on a push to `main`, and, from
-  `main`, the job [`external-dependencies`](Project-Anatomy#dependencies-from-the-environment), which
-  configures with the dependencies taken from the environment
-- `standalone.yml`, calling the [hosted publisher](Standalone-Workflow) on a push to `main`, left out
-  with `--no-standalone`
+```bash
+tools/new-project.py ~/dev/mylib --remote https://github.com/owner/mylib --brief "A matrix library"
+```
 
-plus `.github/dependabot.yml`, which keeps every `uses:` SHA and its `# vN` comment maintained, and the
-issue templates. A preset left out takes its matrix rows and its toolchain file with it, and a matrix
-file with no row left goes too, along with the job that read it.
+### GitLab project
 
-On `main` only, `linux.yml` also holds a `gcc16` row, the `gcc` preset built with GCC 16, which
-`.github/scripts/g++-16.sh` puts on the `PATH` as `g++`. A script goes when no file left names it, the
-runner of a toolchain with its toolchain file and the setup of a row with its row.
+Cross-compilation presets, without the standalone header:
+
+```bash
+tools/new-project.py ~/dev/mylib --remote https://gitlab.example.org/team/mylib --presets cross --no-standalone
+```
+
+### Name distinct from the directory
+
+Native presets plus `nvcc`, for a project named `mylib` in the directory `mylib-repo`:
+
+```bash
+tools/new-project.py ~/dev/mylib-repo --name mylib --remote https://github.com/owner/mylib --presets native,nvcc
+```
+
+### Options from a file
+
+The GitLab project above, from a configuration file:
+
+```json
+{ "name": "mylib", "remote": "https://gitlab.example.org/team/mylib", "standalone": false, "presets": ["cross"] }
+```
+
+```bash
+tools/new-project.py ~/dev/mylib --config mylib.json
+```
+
+## Files written for the CI
+
+For GitHub, the scaffold writes four workflows to `.github/workflows/`:
+
+- `ci.yml`, with the gate and the matrices:
+  - [hosted pre-commit](Precommit-Workflow) checks, named `Meta Checks`
+  - a job that generates the standalone header and compiles against it
+  - [sanitizer](Sanitizers-Workflow) and [coverage](Coverage-Workflow) jobs
+  - three [hosted matrix](Matrix-Workflow) calls, for the rows of each platform in `.github/matrices/linux.yml`,
+    `macos.yml`, and `windows.yml`, which start once the pre-commit, standalone, and sanitizer jobs pass
+- `documentation.yml`, calling the [hosted documentation workflow](Documentation-Workflow) with coverage enabled
+- `integration.yml`, calling the [hosted integration tests](Integration-Workflow) at each push to `main`
+- `standalone.yml`, calling the [hosted publisher](Standalone-Workflow) at each push to `main` (omitted with
+  `--no-standalone`)
+
+Dependabot updates every `uses:` SHA together with its `# vN` comment, as `.github/dependabot.yml` configures it.
+
+The scaffold also writes the issue templates.
 
 ## First day
 
-The script stops at the tree. A new repository then still needs, in the order each blocks:
+Scaffolding stops at the tree. Seven configuration steps follow, in this order.
 
-1. **Push it**, and open the first pull request rather than pushing to `main`: the matrices only run
-   on pull requests.
-2. **Install the hooks** in your clone, `pre-commit install`. The configure prints a banner until you
-   do, and nothing else installs them. Commits made before that will be refused by the CI for
-   formatting.
-3. **Create the `standalone` branch**, once, empty, if you kept the standalone: the publisher commits
-   onto it and does not create it. The command is on the [Standalone](Standalone-Workflow) page.
-4. **Turn on Pages** after the first push to `main`, with `gh-pages` as the source: the documentation
-   workflow deploys there and the branch exists once it has run.
-5. **Write the ruleset** for `main`: require a pull request, and require the checks by their contexts,
-   `Meta Checks / Pre-commit` and the names the matrices declare, `Linux`, `MacOS`, `Windows`. Reread
-   that list whenever a job is renamed, as [Troubleshooting](Troubleshooting) says.
-6. **Fill in `head.html`** beside the `Doxyfile` and draw the card, so that a link to the pages unfurls
-   into something, as [Cards And Unfurling](Cards-And-Unfurling) describes.
-7. **Keep both pins on one commit**: every `uses:` the scaffold wrote, and the `GIT_TAG` of
-   `CPMAddPackage(NAME COPACABANA ...)` in `cmake/dependencies.cmake`. On `main`, the scaffold writes
-   the head of copacabana's `main` into both. A bot moving the two together in one pull request keeps the
-   project current, its CI running on the change before it lands.
+### 1. First pull request
+
+After the initial push, changes should go through pull requests, since pushes to `main` run no matrix.
+
+### 2. Hooks
+
+The hooks must be installed in the clone, since nothing else installs them.
+
+```bash
+pre-commit install
+```
+
+Until installation, each configure prints a banner, and commits made earlier fail the CI formatting check.
+
+### 3. Standalone branch
+
+The `standalone` branch must be created once, empty, if the standalone is kept, since the publisher commits to an
+existing branch only. From a clean checkout:
+
+```bash
+git checkout --orphan standalone
+git rm -rf --quiet .
+git commit --allow-empty -m "Standalone header"
+git push origin standalone
+```
+
+### 4. Pages
+
+Pages must be enabled after the first push to `main`, with `gh-pages` as source.
+
+Documentation deployment targets that branch, which exists after the first workflow run.
+
+### 5. Ruleset
+
+The ruleset of `main` should require pull requests, plus the checks by context: `Meta Checks / Pre-commit`, and the
+matrix names `Linux`, `MacOS`, `Windows`.
+
+Renaming a job changes that list (see [Troubleshooting](Troubleshooting)).
+
+### 6. Card
+
+`head.html` should be filled in beside the `Doxyfile`, and the card drawn, so that links to the pages unfurl into a
+preview (see [Cards And Unfurling](Cards-And-Unfurling)).
+
+### 7. Pins
+
+Every `uses:` of the scaffold and the `GIT_TAG` of `CPMAddPackage(NAME COPACABANA ...)` in
+`cmake/dependencies.cmake` must reference one commit.
+
+Both pins move to each new copacabana commit in a single pull request, so that project CI runs against that commit
+before the merge.
+
+## Pieces on `main` only
+
+### Pin selection
+
+`--copacabana-ref <sha>` selects the copacabana commit for both pins, defaulting to the head of copacabana's `main`.
+
+If `git ls-remote` returns no head within 60 seconds, both pins are set to the commit of the checkout running the
+script. Outside a checkout, the script exits with an error.
+
+### Argument checks
+
+- The command line overrides the configuration file, and an unknown key of the file is an error.
+- The remote must be an `https` URL. A trailing `.git` is dropped, since the integration tests append their own.
+- The project name is 50 characters at most. A project scaffolded to `.` is named after the current directory.
+
+### Preset selection
+
+- `native` also holds `clang-compile-cost`.
+- An unknown name is an error, and nothing is written.
+- A selected preset also selects the presets it inherits from.
+- A job calling a shared copacabana workflow is written only if every preset of that workflow is selected. The
+  sanitizer job is written if both `gcc-sanitize` and `clang-sanitize` are selected, and the coverage job and page
+  coverage if `gcc-coverage` is.
+
+### Workflow files
+
+- `ci.yml` also runs every night, and at each dispatch.
+- `compile-cost.yml` calls the [hosted compile cost workflow](Compile-Cost-Workflow) with `clang-compile-cost`.
+- `standalone.yml` is named `package-standalone.yml`.
+- `integration.yml` also holds the job [`external-dependencies`](Project-Anatomy#dependencies-from-the-environment),
+  which configures the project with the dependencies installed in the environment.
+- `linux.yml` holds a `gcc16` row, the `gcc` preset built by GCC 16 through `args: "-DCMAKE_CXX_COMPILER=g++-16"`.
+- The script through which a toolchain runs the tests is written with its toolchain file.
