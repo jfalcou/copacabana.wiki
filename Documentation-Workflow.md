@@ -1,9 +1,10 @@
-Builds the Doxygen site, reports what Doxygen said on a pull request, and deploys the site on a push.
+Builds the Doxygen site, reports what Doxygen said on a pull request, and deploys the site on a push or a dispatch.
 
 ```yaml
 on:
   push:         { branches: [main] }   # builds and deploys
   pull_request: { branches: [main] }   # reports what Doxygen said, deploys nothing
+  workflow_dispatch:                   # builds and deploys without a commit
 
 permissions:
   contents: write                      # the deployment writes gh-pages
@@ -36,9 +37,9 @@ jobs:
 
 **Produces**
 
-- on a push, the site deployed to `gh-pages` from `build/doc`, with `coverage/index.html` and
-  `coverage/badge.json` beside it when asked for; the badge is a
-  [shields.io endpoint](https://shields.io/badges/endpoint-badge) carrying the line rate and a colour
+- on a push or a dispatch, the site deployed to `gh-pages` from `build/doc`, with
+  `coverage/index.html` and `coverage/badge.json` beside it when asked for. The badge is a
+  [shields.io endpoint](https://shields.io/badges/endpoint-badge) carrying the line rate and a color
   from red to bright green
 - on a pull request, a job named `Doxygen warnings` that fails when Doxygen warned, with one inline
   annotation per warning where Doxygen said it was, thirty at most, the first fifty lines in the
@@ -49,8 +50,8 @@ jobs:
 - Deploying and reporting are two jobs, and a pull request only runs the second: a warning can never
   cost a deployment, and a deployment never hides a warning.
 - A log that parsed fewer files than `min-parsed-files` fails the job as a run that did not happen.
-  Reporting zero warnings from a Doxygen that read nothing would be a green light nobody earned;
-  raise the floor to what your tree actually holds.
+  Reporting zero warnings from a Doxygen that read nothing would be a green light nobody earned.
+  Raise the floor to what your tree actually holds.
 - Two shapes of warning are read. The first names a file and a line, and is what the annotations
   are made of. The second is what Doxygen says about the configuration itself, an unknown tag, an
   unreadable input path, a file it cannot copy, written with nothing in front and sometimes glued to

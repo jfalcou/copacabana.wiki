@@ -3,6 +3,7 @@ Regenerates the single-header form of the library and republishes it on the `sta
 ```yaml
 on:
   push: { branches: [main] }
+  workflow_dispatch:
 
 permissions:
   contents: write                      # the push to the standalone branch
@@ -28,8 +29,8 @@ jobs:
 - the `<project>-standalone` target, which
   [`copa_setup_standalone`](Packaging-And-Install#copa_setup_standalone) names by default, writing
   `build/<project>.hpp`
-- a `standalone` branch that already exists; the workflow checks it out and commits onto it, it does
-  not create it. Once, from a clean checkout:
+- a `standalone` branch that already exists. The workflow checks it out and commits onto it, and
+  does not create it. Once, from a clean checkout:
 
   ```bash
   git checkout --orphan standalone
