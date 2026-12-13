@@ -1,4 +1,6 @@
-Runs a platform matrix, the rows staying in a file of your repository.
+Runs a platform matrix, whose rows are in a file of the calling repository, with a job per row and configuration.
+
+[`architectures.yml`](Architectures-Workflow) runs all rows of an architecture in the same job.
 
 ```yaml
 jobs:
@@ -14,7 +16,7 @@ jobs:
 
 | Name | Default | Effect |
 |---|---|---|
-| `file` | required | the matrix file, relative to the root of your repository, YAML or JSON |
+| `file` | required | the matrix file, relative to the repository root, YAML or JSON |
 
 **The file**
 
@@ -31,7 +33,7 @@ jobs:
 | `memcheck` | `false` | run the tests under valgrind as well |
 | `directory` | the repository root | where the presets are, for a project whose `CMakePresets.json` sits deeper |
 | `test-timeout` | `600` | seconds one test may take |
-| `parallel` | `2` | jobs that `cmake --build` and `ctest` run at once, a positive integer, on `main` only |
+| `parallel` | `2` | jobs that `cmake --build` and `ctest` run at once, a positive integer |
 | `timeout` | `120` | minutes a job may take, 60 before v9 |
 
 And a row:
@@ -46,9 +48,9 @@ And a row:
 | `args` | none | extra configure arguments, appended after the preset; `$GITHUB_WORKSPACE` in them names the checkout root |
 | `test` | `true` | `false` builds and stops, for executables made for another machine |
 | `memcheck` | the file's | `false` keeps this row out of valgrind |
-| `build-targets` | the file's | targets this row builds, on `main` only |
-| `test-targets` | the file's | the `ctest -R` rule of this row, on `main` only |
-| `parallel` | the file's | jobs of the build and of `ctest` for this row, on `main` only |
+| `build-targets` | the file's | targets this row builds |
+| `test-targets` | the file's | the `ctest -R` rule of this row |
+| `parallel` | the file's | jobs of the build and of `ctest` for this row |
 
 ```yaml
 runs-on: ubuntu-latest
@@ -74,7 +76,7 @@ rows:
 **Notes**
 
 - A reusable workflow takes no list as input, only strings, numbers and booleans. The matrix cannot be
-  passed, so it is read: a first job checks the file out of your repository and hands the rows to the
+  passed, so it is read: a first job checks the file out of the calling repository and hands the rows to the
   matrix job as outputs. That is why the rows keep the shape they always had, comments included,
   where passing them would have meant a JSON string.
 - The steps are those of the [composite actions](Composite-Actions), inlined. A reusable workflow

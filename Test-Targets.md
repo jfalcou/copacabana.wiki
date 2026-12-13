@@ -75,8 +75,8 @@ copa_glob_unit( [PATTERN <glob>] [RELATIVE <dir>] [INTERFACE <target>] [TARGET <
 - Under a toolchain setting `CMAKE_CROSSCOMPILING_CMD`, the ctest entry runs the executable through it,
   which is how the QEMU presets run what they build. A command with arguments is a CMake list,
   `qemu-aarch64;-L;/usr/aarch64-linux-gnu`, which ctest receives word by word.
-- `RELATIVE` defaults to the current source directory on `main`, where it was `<top-level source>/test`,
-  which a project nested in another build could not use.
+- `RELATIVE` defaults to the current source directory, so a project nested in another build finds its own
+  sources.
 
 ## `copa_make_unit`
 
@@ -115,9 +115,8 @@ copa_make_unit( FILES <file>... [INTERFACE <target>] [TARGET <name>] [EXTENSION 
 
 **Notes**
 
-- This is the layer `copa_glob_unit` calls once it has expanded its glob. On `main`, it defaults
-  `EXTENSION` to `exe` and `DESTINATION` to `unit`, where a direct call without them got targets named
-  `unit.foo.` written to the build root.
+- This is the layer `copa_glob_unit` calls once it has expanded its glob, with the same defaults
+  for `EXTENSION` and `DESTINATION`.
 - `IMPLICIT` takes a value here rather than being a flag, because the glob forwards the state of its own.
 
 ## `copa_make_single_unit`
@@ -155,7 +154,7 @@ copa_make_single_unit( NAME <name> FILES <file>... [INTERFACE <target>] [TARGET 
 **Notes**
 
 - It takes no `QUIET`, having nothing to say: there is one target and its name was given.
-- On `main`, the executable stays out of the default build, as the ones the other two generate do.
+- The executable stays out of the default build, as the ones the other two generate do.
 
 ## `copa_glob_failure_unit` and `copa_make_failure_unit`
 

@@ -16,6 +16,7 @@
   - [Pre-commit](Precommit-Workflow)
   - [Compile Cost](Compile-Cost-Workflow)
   - [Matrix](Matrix-Workflow)
+  - [Architectures](Architectures-Workflow)
 - [Composite Actions](Composite-Actions)
   - [CI Cycle](CI-Cycle-Action)
   - [Image](Image-Action)

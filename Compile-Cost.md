@@ -50,7 +50,7 @@ copa_setup_compile_cost( <target> [PREFIX <name>] [DEPENDS <target>] [BASELINE <
 - The delta flags a unit that grew by more than 5 % and 16 MiB. Across two runs of identical code on
   a hosted runner, peak memory repeats to the megabyte where CPU time moves by a fifth: read a
   memory delta as a signal and a time delta of that order as noise.
-- `COPA_COMPILE_COST_BASELINE` is how the [workflow](Reusable-Workflows#compile-cost) hands the
+- `COPA_COMPILE_COST_BASELINE` is how the [workflow](Compile-Cost-Workflow) hands the
   reference it downloaded, so a project has nothing to plumb for the delta.
 - The documentation ships `compile-cost.html`, a reader for the CSV a run attaches: drop a
   measurement in, a baseline beside it, and read the distribution, the modules and every unit, with
@@ -102,7 +102,7 @@ copa_setup_time_trace( <target> [PREFIX <name>] [DEPENDS <target>] [SCAN <dir>] 
 ## `copa_setup_heavy_pool`
 
 Puts the heaviest units of a measurement in a Ninja pool, so a build compiles no more of them at once
-than the pool allows. On `main` only.
+than the pool allows.
 
 ```cmake
 copa_setup_heavy_pool( LIST <file> [POOL <name>] )

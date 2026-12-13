@@ -23,8 +23,10 @@ jobs:
 |---|---|---|
 | `project` | required | lowercased project name, drives the CMake options and the `<project>-doxygen` target |
 | `image` | required | container the site is built in |
+| `directory` | `.` | source directory of the CMake project, relative to the repository root |
+| `deploy-options` | none | `-D` options separated by spaces, added to the configure of a deployment only |
 | `coverage` | `false` | build the coverage report too and ship it under `coverage/` |
-| `min-parsed-files` | `10` | below this many files parsed, the run is treated as not having happened |
+| `min-parsed-files` | `10` | fewest headers and Markdown pages read, each counted once, under which `Doxygen warnings` fails |
 | `timeout` | `120` | minutes a job may take |
 
 **Expects**
@@ -32,18 +34,19 @@ jobs:
 - the `<PROJECT>_BUILD_DOCUMENTATION` option and the `<project>-doxygen` target, both of which
   [`copa_setup_doxygen`](Documentation-And-Tooling#copa_setup_doxygen) gives you
 - with `coverage: true`, the `gcc-coverage` preset and the targets
-  [`copa_setup_coverage`](Sanitizers-And-Coverage#copa_setup_coverage) generates
+  [`copa_setup_coverage`](Sanitizers-And-Coverage#copa_setup_coverage) generates, both in the CMake
+  project of the repository root, whatever `directory` is
 - `permissions: contents: write` on the caller, for the deployment
 
 **Produces**
 
-- on a push or a dispatch, the site deployed to `gh-pages` from `build/doc`, with
-  `coverage/index.html` and `coverage/badge.json` beside it when asked for. The badge is a
-  [shields.io endpoint](https://shields.io/badges/endpoint-badge) carrying the line rate and a color
-  from red to bright green
+- on a push or a dispatch, the site deployed to `gh-pages` from `build/doc` of the repository root,
+  whatever `directory` is, with `coverage/index.html` and `coverage/badge.json` beside it when asked
+  for. The badge is a [shields.io endpoint](https://shields.io/badges/endpoint-badge) carrying the
+  line rate and a color from red to bright green
 - on a pull request, a job named `Doxygen warnings` that fails when Doxygen warned, with one inline
-  annotation per warning where Doxygen said it was, thirty at most, the first fifty lines in the
-  job summary, and the whole log as a `doxygen-log` artifact kept seven days
+  annotation per warning where Doxygen said it was, ten at most, which is the limit of GitHub, the
+  first fifty lines in the job summary, and the whole log as a `doxygen-log` artifact kept seven days
 
 **Notes**
 

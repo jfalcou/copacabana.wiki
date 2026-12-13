@@ -127,7 +127,7 @@ copa_setup_install( LIBRARY <name>
   a package is, not where `find_package` looks.
 - A nested project, such as a dependency added by CPM, installs its `DOC` files into
   `share/doc/<PROJECT_NAME>`, since its inherited `CMAKE_INSTALL_DOCDIR` names a directory of the outer
-  project, on `main` only.
+  project.
 
 ## `copa_setup_standalone`
 
@@ -170,8 +170,8 @@ copa_setup_standalone( FILE <header> SOURCE <dir> ROOT <subdir>
   [standalone workflow](Standalone-Workflow) builds, and the shape the doxygen and test targets take.
 - Only the includes under `ROOT` are inlined, `--include-match` seeing nothing else. The headers of a
   dependency stay as includes, which suits a single-header library that depends on another.
-- On `main` only, the header keeps the comments above the first preprocessor line of `FILE`, its
-  license, and drops every other comment. String and character literals pass whole, raw strings
+- The header keeps the comments above the first preprocessor line of `FILE`, its license, and drops
+  every other comment. String and character literals pass whole, raw strings
   included.
 
 ## `copa_setup_cpack`

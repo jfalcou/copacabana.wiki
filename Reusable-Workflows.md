@@ -12,6 +12,7 @@ and what it leaves behind.
 | `precommit.yml` | runs your hooks over every file, on a bare runner | [Pre-commit](Precommit-Workflow) |
 | `compile-cost.yml` | measures what every unit costs to compile, and the delta against `main` | [Compile Cost](Compile-Cost-Workflow) |
 | `matrix.yml` | runs a platform matrix, the rows staying in a file of yours | [Matrix](Matrix-Workflow) |
+| `architectures.yml` | runs platform matrices as one job per architecture, with one comment of results | [Architectures](Architectures-Workflow) |
 
 ## Common inputs
 
@@ -35,6 +36,15 @@ compiler and CMake for all of them, Doxygen for the documentation, `gcovr` for t
 read-only default: the documentation deploys and the standalone pushes, both with `contents: write`,
 and the compile cost reads an artifact off another run, with `actions: read`. Each page says what
 to put on the calling job.
+
+## Stacked pull requests
+
+In a stack of pull requests, the workflows below do their work on the top one alone, whose branch contains the commits of
+all the others. The label `ci:full` on a pull request gives it the full runs as well, from its next push.
+
+- `architectures.yml`, `matrix.yml`, `precommit.yml`, and `sanitizers.yml` start their jobs and skip the steps, so that
+  the contexts of a ruleset are reported.
+- `compile-cost.yml`, `coverage.yml`, and the warnings job of `documentation.yml` are skipped.
 
 ## Pinning
 

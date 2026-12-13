@@ -1,5 +1,5 @@
 Builds and publishes on GHCR a Docker image of a project: a base image, the project installed from its
-checkout, and two optional scripts of the project. The action exists on `main` only.
+checkout, and two optional scripts of the project.
 
 ```yaml
 name: Docker Image

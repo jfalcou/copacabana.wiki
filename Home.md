@@ -10,7 +10,7 @@ The CMake and CI infrastructure a C++ library needs, written once.
   - [Documentation And Tooling](Documentation-And-Tooling): doxygen, the precompiled header, the git hooks
 - [Reusable Workflows](Reusable-Workflows): the workflows a consumer calls by `uses:`
   - [Documentation](Documentation-Workflow), [Integration](Integration-Workflow), [Standalone](Standalone-Workflow)
-  - [Sanitizers](Sanitizers-Workflow), [Coverage](Coverage-Workflow), [Pre-commit](Precommit-Workflow), [Compile Cost](Compile-Cost-Workflow), [Matrix](Matrix-Workflow)
+  - [Sanitizers](Sanitizers-Workflow), [Coverage](Coverage-Workflow), [Pre-commit](Precommit-Workflow), [Compile Cost](Compile-Cost-Workflow), [Matrix](Matrix-Workflow), [Architectures](Architectures-Workflow)
 - [Composite Actions](Composite-Actions): `config` and `test`, for the matrices a project keeps
   - [CI Cycle](CI-Cycle-Action): the wall time of the CI cycle of a commit, on its pull request
   - [Image](Image-Action): the Docker image of a project, published on GHCR

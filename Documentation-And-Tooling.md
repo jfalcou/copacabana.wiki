@@ -56,10 +56,10 @@ copa_setup_doxygen( [SOURCE <dir>] [DESTINATION <dir>] [TARGET <name>]
 - `TAGFILES` downloads `<url>/<name>.tag` before the target runs, so that a reference into
   another library resolves, since doxygen fetches nothing itself. It also hands doxygen every symbol that
   library documents, and those land in the search box, so the generated index is trimmed afterwards. A
-  URL that does not answer warns rather than failing the configure. On `main`, the copy of an earlier
+  URL that does not answer warns rather than failing the configure. The copy of an earlier
   configure is kept and still links, and without a copy the links are dead.
-- On `main` only, a name of `GODBOLT_LIBRARIES` followed by `@<version>` loads that version,
-  `nanobench@4311` for one, and the button loads the libraries of the list alone.
+- A name of `GODBOLT_LIBRARIES` followed by `@<version>` loads that version, `nanobench@4311` for one,
+  and the button loads the libraries of the list alone.
 - The GitHub corner is drawn only when `copa_project_version` was told where the project lives. See
   [`REPOSITORY`](Packaging-And-Install#copa_project_version).
 - doxygen-awesome-css is fetched here and nowhere else, so a project that never asks for documentation,
@@ -135,7 +135,6 @@ copa_setup_precommit_hooks( [QUIET] )
 - Absent the hooks, the configure prints how to get them, once. `QUIET` turns that banner off.
 - The banner is also skipped when `CI` is set in the environment, which a GitHub runner always does: nobody
   reads it there and the next job starts from a clean machine. That guard came in v9.
-- A nested project, such as a dependency added by CPM, gets neither the banner nor the target, on `main`
-  only.
+- A nested project, such as a dependency added by CPM, gets neither the banner nor the target.
 - The path of the hook is the output of `git rev-parse --git-path`: the hook of the main checkout for a
-  worktree, and the hook of the directory named by `core.hooksPath` if set, on `main` only.
+  worktree, and the hook of the directory named by `core.hooksPath` if set.

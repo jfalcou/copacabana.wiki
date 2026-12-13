@@ -36,7 +36,7 @@ scaffolded template put the image in the matrix row, so a line can ask for a dif
           - { name: "aarch64"  , preset: "gcc-aarch64" , image: "v11" }
 ```
 
-That image is the one the [reusable workflows](Reusable-Workflows#what-they-share) name as an example,
+That image is the one the [reusable workflows](Reusable-Workflows#common-inputs) name as an example,
 and what it carries is listed there. A preset naming a cross toolchain needs it, or something carrying the
 same. `gcc` and `clang` alone run on a bare `ubuntu-latest`.
 
@@ -44,5 +44,5 @@ The [reusable workflows](Reusable-Workflows) do not use these, and inline their 
 `uses: ./...` reference resolves inside the checked-out tree, which belongs to the calling project
 rather than to Copacabana.
 
-[`ci-cycle`](CI-Cycle-Action) is the third action, which reports the CI cycle of a commit on its pull
-request.
+Two more actions have their own page: [`ci-cycle`](CI-Cycle-Action) reports the CI cycle of a commit on its
+pull request, and [`image`](Image-Action) publishes the Docker image of a project.
