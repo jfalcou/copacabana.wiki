@@ -79,8 +79,9 @@ rows:
 
 **Notes**
 
-- Each row is configured by `cmake --preset <preset> -B build/jobs/<row>`, then built and tested in that directory. Build
-  and test presets are not read, so targets must be given by `build-targets`.
+- Each row is configured by `cmake --preset <preset> -B build/jobs/<row>`, then built and tested in that directory. Test
+  presets are not read. In version 10.0.0, build presets are not read either, so targets must be given by
+  `build-targets`. On `main`, a row without `build-targets` builds the targets of the build preset of its name.
 - Processes are limited by a GNU make jobserver with `slots` tokens, shared by Ninja, make, and ctest.
 - Rows of the same job share their source tree. If a build writes into its sources, `slots` must be `1`.
 - Rows of the same job must have identical images and runners. Otherwise, `Plan` fails, and both values are printed.
